@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beyond Attention: The Economics of Agency and Human–AI Co-creation — Dominic Lee</title>
+  <meta name="description" content="A product hypothesis about turning machine intelligence, human creativity, and real social participation into valuable execution and shared experiences.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="canonical" href="https://domin-focus.github.io/writing/economics-of-agency/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233d5a94'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='14' fill='white' text-anchor='middle'%3EDL%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fragment+Mono&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; --bg: #0a0a0a; --surface: #151618; --line: rgba(255,255,255,.12); --text: #ededee; --muted: #a7a9b1; --accent: #a8bdf4; --sans: "DM Sans", system-ui, -apple-system, sans-serif; --display: Montserrat, var(--sans); --mono: "Fragment Mono", ui-monospace, monospace; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 400 18px/1.8 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+    a:hover { color: #fff; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 3px; }
+    .skip { position: absolute; left: 20px; top: -100px; padding: 8px 14px; background: var(--surface); }
+    .skip:focus { top: 12px; }
+    .wrap { width: min(760px, calc(100% - 48px)); margin-inline: auto; }
+    nav { border-bottom: 1px solid var(--line); }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; font-size: 14px; }
+    .brand { color: #fff; font: 500 17px/1.4 var(--display); text-decoration: none; }
+    .eyebrow { font: 400 11px/1.7 var(--mono); text-transform: uppercase; letter-spacing: .14em; color: var(--accent); }
+    .hero { padding: 76px 0 40px; }
+    h1, h2, h3 { font-family: var(--display); color: #fff; font-weight: 400; }
+    h1 { font-size: clamp(32px, 5.8vw, 50px); line-height: 1.22; letter-spacing: -.03em; margin: 22px 0; }
+    h1 span { display: block; margin-top: 14px; font-size: .61em; line-height: 1.45; letter-spacing: -.02em; }
+    .lede { font-size: 21px; line-height: 1.65; color: #c5c8d1; }
+    .meta { font-size: 13px; color: var(--muted); }
+    .note { padding: 18px 22px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; color: #c5c8d1; font-size: 15px; }
+    .toc { padding: 24px 0 36px; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .toc p { color: var(--muted); margin: 0 0 12px; }
+    .toc ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; row-gap: 8px; padding-left: 20px; margin: 0; }
+    section { margin-top: 64px; scroll-margin-top: 28px; }
+    h2 { font-size: clamp(25px, 4vw, 30px); line-height: 1.4; letter-spacing: -.02em; margin: 0 0 24px; }
+    h3 { font-size: 20px; line-height: 1.5; margin-top: 32px; }
+    p { margin: 0 0 20px; }
+    li { margin-bottom: 12px; }
+    strong { font-weight: 500; color: #fff; }
+    blockquote { margin: 30px 0; padding: 6px 0 6px 24px; border-left: 2px solid var(--accent); font-size: 23px; line-height: 1.6; color: #d8e2ff; }
+    blockquote p { margin: 0; }
+    figure { margin: 32px 0; }
+    .flow { display: grid; gap: 10px; }
+    .flow > div { padding: 20px 24px; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; }
+    .flow .shared { border-color: #7088be; background: #182238; }
+    .flow strong, .flow span { display: block; }
+    .flow span { font-size: 14px; color: #b6bdcd; margin-top: 4px; }
+    .flow .arrow { background: none; border: 0; padding: 0; text-align: center; color: var(--accent); font-size: 20px; line-height: 1.1; }
+    figcaption { margin-top: 14px; color: var(--muted); font-size: 14px; }
+    .values { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 0; list-style: none; }
+    .values li { padding: 22px; margin: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 16px; }
+    .values strong { display: block; margin-bottom: 8px; }
+    .framework { padding: 0; list-style: none; }
+    .framework li { padding: 20px 0; margin: 0; border-top: 1px solid var(--line); }
+    .framework strong { display: block; margin-bottom: 4px; color: var(--accent); }
+    .references { font-size: 15px; color: #b6bac5; }
+    .references li { margin-bottom: 22px; }
+    .end { margin: 60px 0 80px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0; font-size: 13px; color: var(--muted); }
+    footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 600px) { body { font-size: 17px; } .wrap { width: calc(100% - 36px); } .hero { padding-top: 48px; } .lede { font-size: 19px; } .toc ol, .values { grid-template-columns: 1fr; } section { margin-top: 48px; } blockquote { font-size: 21px; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#article">Skip to article</a>
+  <nav aria-label="Main"><div class="wrap"><a class="brand" href="/">Dominic Lee</a><a href="/#writing">← All writing</a></div></nav>
+  <main id="article" class="wrap">
+    <article>
+      <header class="hero">
+        <p class="eyebrow">Product philosophy · Working hypothesis</p>
+        <h1>Beyond Attention<span>The Economics of Agency and Human–AI Co-creation</span></h1>
+        <p class="lede">The next compelling consumer platform may be a place where human creativity, machine intelligence, and real social participation turn possibilities into things worth doing together.</p>
+        <p class="meta">Dominic Lee · <time datetime="2026-12-04">December 4, 2026</time></p>
+      </header>
+      <aside class="note" aria-label="Status of this essay">This is a personal product hypothesis, not a validated economic model or a proposed sequence of historical eras. “Economics of Agency” and “Co-creation Economy” name lenses used in this essay. The product claims below remain to be tested.</aside>
+      <div class="toc" aria-label="Contents">
+        <p>In this essay</p>
+        <ol>
+          <li><a href="#tokens">From tokens to value</a></li>
+          <li><a href="#agency">Agency and participation</a></li>
+          <li><a href="#coworker">The Coworker Platform</a></li>
+          <li><a href="#coevolution">Human–AI co-evolution</a></li>
+          <li><a href="#framework">Connecting the framework</a></li>
+          <li><a href="#validation">What would make this true?</a></li>
+          <li><a href="#foundations">Intellectual foundations</a></li>
+        </ol>
+      </div>
+
+      <section id="tokens">
+        <h2>1. Tokens are an input. Value is an outcome.</h2>
+        <p>A growing volume of generated tokens does not, by itself, tell us whether people are better off. Tokens are units for representing and metering model input and output; they are neither a direct measure of intelligence nor a measure of social value. In this product lens, token consumption is an intermediate input into an activity.</p>
+        <p>The activity matters. A useful design, a working service, a game enjoyed with friends, or a question that changes someone's thinking may create value. The generated artifact or experience can itself be the final benefit; valuable execution does not have to end in a physical action or a commercial transaction.</p>
+        <p>But producing more text, plans, or options is insufficient. Intelligence becomes valuable when it meets a purpose, changes a relevant state, or creates an experience someone values. People contribute the purposes, taste, creativity, judgment, permissions, and social context that make this connection possible. They are also creators of new possibilities, not merely consumers of model output or the hands that carry out a machine's plan.</p>
+        <blockquote><p>Human society gives machine intelligence meaning; machine intelligence can give human creativity more room to become real.</p></blockquote>
+        <p>This suggests measuring the useful outcomes enabled by computation, alongside its full cost. “Value per token” is a useful question, but an incomplete metric: coordination, human effort, verification, and delivery also cost something, and friendship or enjoyment cannot simply be reduced to a monetary total.</p>
+      </section>
+
+      <section id="agency">
+        <h2>2. From delegated tasks to shared activity</h2>
+        <p>By <strong>Economics of Agency</strong>, I mean a product lens on how intelligence, authority, and execution can be organized around human intentions. An agent needs more than the ability to suggest a plan. It needs a bounded mandate, access to appropriate capabilities, evidence of what happened, and a way for people to intervene and assign responsibility.</p>
+        <p>A mandate makes delegation concrete: what outcome is wanted, what actions are allowed, which resources may be used, when approval is needed, and when the agent must stop. A Personal Agent could carry that mandate across time and coordinate with people or specialized services.</p>
+        <p>Delegation, however, explains only part of why people use products. We also want to explore, play, learn, belong, and make things with others. In these activities, the goal may emerge during participation. A group starts making a small game and discovers a story, a friendship, or a product idea that nobody could have specified at the beginning.</p>
+        <p>The product unit therefore expands from a delegated task to a <strong>shared activity</strong>: an evolving project or experience with people, agents, artifacts, decisions, and a history. Delegation remains useful inside that activity. Participation adds the possibility of discovering what is worth doing in the first place.</p>
+      </section>
+
+      <section id="coworker">
+        <h2>3. A Coworker Platform, beyond the workplace</h2>
+        <p>I use <strong>Coworker Platform</strong> for a persistent space where people and AI can do things together. “Coworker” describes a relationship of participation; the activities can be creative, recreational, educational, or commercial. The important social pattern is human–AI–human: AI helps real people find one another, contribute, and build trust through shared experience.</p>
+        <p>Imagine a small group making a cooperative game. People bring stories, cultural knowledge, humor, and choices about what feels fun. AI helps prototype mechanics, produce drafts, coordinate tasks, and explain unfamiliar tools. The group tests the game with other people and changes it in response.</p>
+        <p>One activity could produce several kinds of value:</p>
+        <ul class="values">
+          <li><strong>Economic value</strong>A usable artifact, a service, a new capability, or potentially income.</li>
+          <li><strong>Entertainment and experience</strong>Play, curiosity, creative satisfaction, and a sense of achievement.</li>
+          <li><strong>Real human social value</strong>Friendship, mutual understanding, trust, and future cooperation between people.</li>
+          <li><strong>Intelligence and learning value</strong>Better human skills and, with appropriate consent and evaluation, reusable knowledge or improved agent behavior.</li>
+        </ul>
+        <p>This is the central <strong>Co-creation Economy</strong> hypothesis: shared activity can jointly generate useful outcomes, enjoyment, relationships, and learning. Not every activity will produce all four. They may also conflict. A revenue target can crowd out play; automation can remove an enjoyable creative role; a demand for learning data can damage trust.</p>
+        <p>The platform's challenge is to help these values reinforce one another. More time spent, more messages, or more agent calls would not establish that it has succeeded.</p>
+      </section>
+
+      <section id="coevolution">
+        <h2>4. Human–AI co-evolution as a feedback loop</h2>
+        <p>Here, <strong>Human–AI Co-evolution</strong> describes a possible pattern of mutual adaptation. AI changes what people can attempt. People discover new goals and ways of working, then provide the situated feedback through which tools and agents can improve. This is a product hypothesis about learning and practice, not a claim about biological evolution or inevitable progress.</p>
+        <figure>
+          <div class="flow">
+            <div><strong>People + machine capabilities</strong><span>Purpose, creativity, judgment, lived context + reasoning, generation, tools</span></div>
+            <div class="arrow" aria-hidden="true">↓</div>
+            <div class="shared"><strong>Shared activity</strong><span>Explore → make → act → experience → evaluate</span></div>
+            <div class="arrow" aria-hidden="true">↓</div>
+            <div><strong>Outcomes + feedback</strong><span>Useful work, enjoyment, human relationships, and opportunities to learn</span></div>
+          </div>
+          <figcaption>Feedback can inform the next activity: people develop skills and revise goals; agents can use permitted memory, evaluated workflows, or separately authorized model updates.</figcaption>
+        </figure>
+        <p>Learning is not automatic. Storing a conversation is not the same as improving a model, and higher engagement is not evidence of better judgment. A credible loop needs useful feedback, explicit permissions for reuse, appropriate privacy boundaries, and evidence that the proposed change improves future performance.</p>
+        <p>Creativity also enters this loop through goal discovery. When trying an idea becomes easier, someone may explore a possibility they previously dismissed. The resulting activity can reveal a new need, invite another person's contribution, or become something valuable for reasons that were initially unclear.</p>
+      </section>
+
+      <section id="framework">
+        <h2>5. How the pieces fit together</h2>
+        <p>These concepts describe different parts of one product question: how can persistent intelligence help people discover, pursue, and share worthwhile activities?</p>
+        <ul class="framework">
+          <li><strong>Digital Life — continuity</strong>A software entity with persistent identity, memory, agency, and recognizable behavior or personality. “Life” is a design metaphor here, without a claim of consciousness.</li>
+          <li><strong>Personal Agent — instrumental agency</strong>The capacity to understand a person's goals, hold a bounded mandate, and help act across tools and services over time.</li>
+          <li><strong>Living Character — relational experience</strong>Personality, expression, continuity, and the pleasure of interacting with a recognizable character. This can enrich shared activity; relationships with AI and relationships between real people remain distinct.</li>
+          <li><strong>Coworker Platform — participation</strong>The shared setting where these capabilities meet other people, projects, and real contexts. Personal Agent and Living Character are complementary design dimensions; whether they belong in one product remains an open question.</li>
+          <li><strong>A-JTBD — purpose and product value</strong>I use this working label for a lens on discovering and fulfilling human goals: what progress matters, why someone participates, and how the goal changes through the activity.</li>
+          <li><strong>ALS — learning through activity</strong>I use this working label for the mechanism of continuous learning from shared activity: what was tried, what happened, what feedback may be retained, and what improvement can actually be demonstrated.</li>
+        </ul>
+        <p>A-JTBD and ALS are used here as working concepts with the roles defined above, rather than as established academic theories. Together, they connect the purpose of an activity with evidence about what participants and agents learned from it.</p>
+      </section>
+
+      <section id="validation">
+        <h2>6. What would make this hypothesis true?</h2>
+        <p>The first experiment should be a bounded shared activity, such as a group making and testing a small game. Compare AI-supported collaboration with the group's usual tools, including a task-focused assistant where appropriate. Assess the result and the participation experience over repeated sessions, with people's permission.</p>
+        <ul>
+          <li><strong>Execution:</strong> Do participants produce useful outcomes at an acceptable total cost, including coordination, checking, and human effort?</li>
+          <li><strong>Creative participation:</strong> Can more people contribute meaningfully and discover worthwhile goals? Do they enjoy the roles they retain?</li>
+          <li><strong>Human relationships:</strong> Do people choose to collaborate again, develop trust, and form connections beyond interactions with the AI?</li>
+          <li><strong>Learning:</strong> Do people gain transferable skills? Do permitted changes to agent memory or workflows improve performance on later activities?</li>
+          <li><strong>Viability:</strong> Does the value support the costs of operating the service without requiring intrusive data collection or unwanted engagement?</li>
+        </ul>
+        <p>The thesis weakens if coordination costs erase the benefit, if people prefer isolated delegation, if automation reduces creative satisfaction, or if the apparent learning fails on the next task. It also weakens if the four kinds of value systematically interfere with one another.</p>
+        <p>Network effects, sustainable economics, and mutual improvement must be demonstrated. They do not follow from adding agents, memory, or a social feed.</p>
+      </section>
+
+      <section id="foundations">
+        <h2>7. Intellectual foundations, with limits</h2>
+        <p>Three established bodies of work help frame these questions. The proposed application to AI products is my inference; these sources do not validate the platform hypothesis.</p>
+        <ol class="references">
+          <li><a href="https://faculty.washington.edu/mfan/is582/articles/Coase1937.pdf">Ronald H. Coase, “The Nature of the Firm” (1937)</a> examines the costs of organizing transactions through markets and within firms. It offers a lens for asking whether agents reduce coordination costs, or merely shift them into verification and oversight.</li>
+          <li><a href="https://mitpress.mit.edu/9780262002745/democratizing-innovation/">Eric von Hippel, <cite>Democratizing Innovation</cite> (2005)</a> examines innovation by users and the sharing of innovations. It motivates asking whether AI can lower barriers to participation; it does not establish that AI-supported communities will create valuable innovations.</li>
+          <li><a href="https://wenger-trayner.com/introduction-to-communities-of-practice/">Etienne and Beverly Wenger-Trayner, “Introduction to communities of practice” (2015)</a> describes learning through sustained interaction around a shared domain and practice. It helps explain why doing things together may matter beyond exchanging messages; an AI-enabled space does not automatically become such a community.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="closing">
+        <h2 id="closing">A place to do more worthwhile things together</h2>
+        <p>My working thesis is that a compelling AI platform can organize intelligence around human agency while making room for play, discovery, and real social connection. Its value would come from what people can create and experience together, and from how that activity improves their future possibilities.</p>
+        <p>The question I want to test is simple: can a persistent space for people and AI help more worthwhile activities happen, and make participation itself worth returning to?</p>
+      </section>
+      <div class="end">Personal product thinking. Examples are illustrative; product claims remain untested.<br><a href="/#writing">← Back to Dominic Lee's homepage</a></div>
+    </article>
+  </main>
+  <footer><div class="wrap"><span>© 2026 Dominic Lee</span><a href="https://github.com/Domin-Focus">GitHub</a></div></footer>
+</body>
+</html>
