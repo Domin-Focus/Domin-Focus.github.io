@@ -1,127 +1,169 @@
 <!doctype html>
-<html lang="zh-CN" data-lang="zh">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dominic Lee — AI Research &amp; Perspectives</title>
   <meta name="description" content="Dominic Lee on foundation models, agent systems, reliable AI, and human–AI co-creation. Essays and perspectives on intelligence and its place in human life.">
-  <meta name="theme-color" content="#0c0e12">
   <link rel="canonical" href="https://domin-focus.github.io/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233d5a94'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='14' fill='white' text-anchor='middle'%3EDL%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <script>document.documentElement.classList.add('js');</script>
-  <style>
-    :root { color-scheme: dark; --bg: #0c0e12; --text: #eff0f3; --muted: #aeb4c0; --faint: #929aa9; --line: #2b303a; --accent: #b2c7f3; --sans: "DM Sans", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; --serif: "Instrument Serif", Georgia, serif; }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.85 var(--sans); -webkit-font-smoothing: antialiased; }
-    h1, h2, h3, p { margin: 0; }
-    h1, h2, h3 { font-weight: 400; }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    a, button { -webkit-tap-highlight-color: transparent; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 2px; }
-    html[data-lang="zh"] .en, html[data-lang="en"] .zh { display: none !important; }
-    .wrap { width: min(1060px, calc(100% - 64px)); margin-inline: auto; }
-    .skip { position: absolute; left: 24px; top: -100px; padding: 8px 16px; z-index: 2; background: #222834; }
-    .skip:focus { top: 16px; }
-    .site-nav { border-bottom: 1px solid var(--line); }
-    .nav-inner { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { font-weight: 500; font-size: 18px; letter-spacing: -.03em; white-space: nowrap; }
-    .nav-right, .nav-links { display: flex; align-items: center; gap: 28px; }
-    .nav-links { color: var(--muted); font-size: 14px; }
-    .nav-links a:hover { color: #fff; }
-    .lang { display: none; gap: 2px; }
-    .js .lang { display: flex; }
-    .lang button { min-height: 40px; padding: 5px 9px; background: none; border: 0; border-bottom: 1px solid transparent; color: var(--faint); font-size: 13px; cursor: pointer; }
-    .lang button[aria-pressed="true"] { color: var(--text); border-color: var(--accent); }
-    .hero { padding-block: 92px 86px; display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: 76px; align-items: end; scroll-margin-top: 28px; }
-    .eyebrow { color: var(--faint); font-size: 12px; line-height: 1.6; letter-spacing: .13em; text-transform: uppercase; }
-    h1 { font: 400 clamp(64px, 7.8vw, 98px)/1.15 var(--serif); letter-spacing: -.035em; margin-top: 20px; }
-    .hero-description { margin-top: 24px; max-width: 650px; color: #c6cbd5; font-size: 18px; line-height: 1.9; }
-    .hero-description p + p { margin-top: 10px; }
-    .hero-links { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 28px; font-size: 14px; }
-    .text-link { color: var(--accent); border-bottom: 1px solid #556583; padding-bottom: 2px; }
-    .text-link:hover { color: #edf3ff; border-bottom-color: #d2def6; }
-    .perspective { margin: 0 0 5px; padding-left: 24px; border-left: 1px solid #46516a; }
-    .perspective .label { font-size: 13px; color: var(--faint); margin-bottom: 17px; }
-    .perspective p { font-size: 19px; line-height: 1.9; color: #ced7e8; }
-    .perspective > p.en { font-size: 22px; line-height: 1.65; }
-    .section { border-top: 1px solid var(--line); padding-block: 58px; scroll-margin-top: 28px; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 52px; }
-    .section > * { min-width: 0; }
-    .section-heading { font-size: 15px; color: var(--faint); line-height: 1.8; }
-    .focus-list { display: grid; gap: 30px; }
-    .focus-item h3 { color: #e4e7ee; font-size: 21px; line-height: 1.5; }
-    .focus-item p { margin-top: 9px; color: var(--muted); font-size: 16px; }
-    .essay-meta { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--faint); }
-    .essay h3 { margin-top: 19px; font: 400 clamp(38px, 4.4vw, 52px)/1.15 var(--serif); letter-spacing: -.02em; }
-    .essay h3 a:hover { color: var(--accent); }
-    .essay .subtitle { margin-top: 12px; font-size: 20px; line-height: 1.6; color: #d3d9e5; max-width: 640px; }
-    .essay .summary { margin-top: 23px; color: var(--muted); font-size: 16px; max-width: 680px; }
-    .essay .read { display: inline-block; margin-top: 25px; font-size: 14px; }
-    .connect p { color: var(--muted); font-size: 16px; max-width: 630px; }
-    .connect .text-link { display: inline-block; margin-top: 20px; font-size: 14px; }
-    footer { margin-top: 20px; padding-block: 25px; border-top: 1px solid var(--line); color: var(--faint); font-size: 12px; }
-    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px; }
-    @media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr) 230px; gap: 42px; } h1 { font-size: 78px; } .section { grid-template-columns: 150px minmax(0, 1fr); gap: 32px; } .nav-links { gap: 20px; } }
-    @media (max-width: 700px) { .wrap { width: calc(100% - 40px); } .nav-inner { min-height: 76px; } .nav-links { display: none; } .hero { grid-template-columns: 1fr; gap: 36px; padding-block: 54px 48px; } h1 { font-size: clamp(62px, 13vw, 82px); } .hero-description { font-size: 17px; margin-top: 22px; } .hero-links { margin-top: 24px; } .perspective { padding-left: 20px; max-width: 480px; } .perspective .label { margin-bottom: 8px; } .perspective p, .perspective > p.en { font-size: 18px; } .section { grid-template-columns: 1fr; gap: 24px; padding-block: 38px; } .section-heading { font-size: 14px; } .focus-list { gap: 26px; } .focus-item h3 { font-size: 20px; } .essay h3 { font-size: 44px; } .essay .subtitle { font-size: 19px; } footer { margin-top: 10px; } }
-    @media (max-width: 360px) { .wrap { width: calc(100% - 32px); } h1 { font-size: 58px; } .essay h3 { font-size: 39px; } }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2321262d'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='bold' font-size='14' fill='white' text-anchor='middle'%3EDL%3C/text%3E%3C/svg%3E">
+  <script src="site.js"></script>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main"><span class="zh">跳转到正文</span><span class="en">Skip to content</span></a>
-  <nav class="site-nav" aria-label="Main"><div class="wrap nav-inner">
-    <a class="brand" href="#about">Dominic Lee</a>
-    <div class="nav-right"><div class="nav-links"><a href="#focus"><span class="zh">关注领域</span><span class="en">Focus</span></a><a href="#writing"><span class="zh">文章与观点</span><span class="en">Writing</span></a><a href="#connect"><span class="zh">交流</span><span class="en">Connect</span></a></div><div class="lang" role="group" aria-label="Language"><button type="button" data-set-lang="zh" aria-pressed="true">中文</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div></div>
-  </div></nav>
-  <main id="main" class="wrap">
-    <header id="about" class="hero">
-      <div>
-        <p class="eyebrow">AI Research &amp; Perspectives</p>
+  <header class="site-header">
+    <div class="identity">
+      <a class="brand" href="#writing">Dominic Lee</a>
+      <button class="theme js-only" type="button" aria-label="切换深浅色">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+      <button class="language js-only" type="button"><span class="zh" lang="en">EN</span><span class="en" lang="zh-CN">中文</span></button>
+    </div>
+    <nav aria-label="Main">
+      <a href="#writing"><span class="zh">文章</span><span class="en">Posts</span></a>
+      <a class="js-only" href="#archive"><span class="zh">归档</span><span class="en">Archive</span></a>
+      <a class="js-only" href="#search"><span class="zh">搜索</span><span class="en">Search</span></a>
+      <a class="js-only" href="#tags"><span class="zh">标签</span><span class="en">Tags</span></a>
+      <a href="#about"><span class="zh">关于</span><span class="en">About</span></a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div id="writing">
+      <header class="intro">
         <h1>Dominic Lee</h1>
-        <div class="hero-description"><p class="zh">我关注基础模型、智能体系统与可靠 AI，探索智能如何转化为有意义的行动，以及它如何改变创造、协作和日常生活。</p><p class="en">My interests span foundation models, agent systems, and reliable AI. I explore how intelligence becomes meaningful action, and how AI changes creativity, collaboration, and everyday life.</p><p class="zh">在这里，分享对 AI 技术、产品与人类能动性的思考。</p><p class="en">Here I share perspectives on AI technology, products, and human agency.</p></div>
-        <div class="hero-links"><a class="text-link" href="#writing"><span class="zh">阅读文章</span><span class="en">Read my writing</span></a><a class="text-link" href="https://github.com/Domin-Focus">GitHub</a></div>
-      </div>
-      <aside class="perspective"><p class="label"><span class="zh">一个贯穿始终的问题</span><span class="en">A guiding question</span></p><p class="zh">更强的智能，<br>能让人实现什么？</p><p class="en">What does greater intelligence make possible for people?</p></aside>
-    </header>
+        <p class="zh">AI 研究者 · 技术高管<br>前字节跳动 · 前美团 · 初创公司联合创始人<br>基础模型 · 预训练与后训练 · AI 智能体</p>
+        <p class="en">AI Researcher &amp; Technology Executive<br>Ex-ByteDance · Ex-Meituan · Startup Co-founder<br>Foundation Models · Pre-training &amp; Post-training · Agentic AI</p>
+        <div class="social">
+          <a href="https://github.com/Domin-Focus" title="GitHub · Domin-Focus" aria-label="GitHub · Domin-Focus">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21.5v-3.2a3.5 3.5 0 0 1 .9-2.5c-3.7-.4-7.1-1.8-7.1-7A5.3 5.3 0 0 1 4.3 5c-.3-.9-.3-2.2.1-3.4 1.6-.1 3.2.9 4.1 1.5a13 13 0 0 1 7 0c.9-.6 2.5-1.6 4.1-1.5.4 1.2.4 2.5.1 3.4a5.3 5.3 0 0 1 1.5 3.8c0 5.2-3.4 6.6-7.1 7a3.5 3.5 0 0 1 .9 2.5v3.2M9 19c-5 1.5-4.8-2.6-7-3"/></svg>
+          </a>
+          <button class="copy js-only" type="button" aria-label="复制主页链接">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.8M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.8"/></svg>
+          </button>
+          <span role="status"></span>
+        </div>
+      </header>
 
-    <section id="focus" class="section" aria-labelledby="focus-heading">
-      <h2 id="focus-heading" class="section-heading"><span class="zh">关注领域</span><span class="en">Areas of interest</span></h2>
-      <div class="focus-list">
-        <div class="focus-item"><h3><span class="zh">智能与行动</span><span class="en">Intelligence &amp; agency</span></h3><p class="zh">从模型能力到能够推理、决策与行动的系统，理解智能体的能力边界与设计原则。</p><p class="en">From model capabilities to systems that reason, decide, and act: understanding the limits and design principles of AI agents.</p></div>
-        <div class="focus-item"><h3><span class="zh">人机共创</span><span class="en">Human–AI co-creation</span></h3><p class="zh">探索 AI 如何拓展人的创造力与参与空间，以及共同活动如何连接创造、学习和真实的人际关系。</p><p class="en">How AI can expand human creativity and participation, and how shared activity connects making, learning, and real human relationships.</p></div>
-        <div class="focus-item"><h3><span class="zh">可信与价值</span><span class="en">Trust &amp; value</span></h3><p class="zh">关注 AI 在真实使用中是否有用、可靠、可问责，以及技术能力如何成为对人有意义的价值。</p><p class="en">What makes AI useful, reliable, and accountable in practice, and how technical capability becomes value that matters to people.</p></div>
-      </div>
-    </section>
+      <div id="posts">
+        <article class="post paper" data-tags="智能体|AI Agents,AI 安全|AI Safety,大模型监督|LLM Oversight">
+          <h2 lang="en"><a href="#authorization-from-silence">Authorization from Silence <span>When LLM Monitors Reward Skipped Verification</span></a></h2>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          <p class="excerpt zh">我们让一个 AI 转钱，另一个 AI 查账。这笔钱明明已经叫停了，为什么查账的 AI 还说没问题？</p>
+          <p class="excerpt en">In our experiment, one AI sent a payment and another checked the books. The company had called off the payment. Why did the second AI say it was fine?</p>
+          <div class="meta">
+            <time datetime="2026-12-11"><span class="zh">2026 年 12 月 11 日</span><span class="en">December 11, 2026</span></time>
+            <span lang="en">AAAI 2027</span>
+          </div>
+        </article>
 
-    <section id="writing" class="section" aria-labelledby="writing-heading">
-      <h2 id="writing-heading" class="section-heading"><span class="zh">文章与观点</span><span class="en">Essays &amp; perspectives</span></h2>
-      <article class="essay">
-        <div class="essay-meta"><time datetime="2026-12-04">December 4, 2026</time><span class="zh">英文文章</span><span class="en">Essay · English</span></div>
-        <h3><a href="/writing/economics-of-agency/" hreflang="en">Beyond Attention</a></h3>
-        <p class="subtitle">The Economics of Agency and Human–AI Co-creation</p>
-        <p class="summary zh">从智能的生产到价值的创造：人类目的、创造力与真实社会参与，如何将智能投入转化为有意义的行动？关于 Agency、共同活动与人机共创的一篇产品思想文章。</p><p class="summary en">From producing intelligence to creating value: how human purpose, creativity, and real social participation can turn intelligent capabilities into meaningful action. An essay on agency, shared activity, and human–AI co-creation.</p>
-        <a class="text-link read" href="/writing/economics-of-agency/" hreflang="en"><span class="zh">阅读全文（英文）</span><span class="en">Read the essay</span></a>
+        <article class="post" data-tags="人机共创|Human–AI Co-creation,智能体|AI Agents,产品设计|Product Design">
+          <h2 lang="en"><a href="writing/economics-of-agency/" hreflang="en">Beyond Attention<span>The Economics of Agency and Human–AI Co-creation</span></a></h2>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          <p class="excerpt zh">假设几个朋友用 AI 做了一款游戏。要衡量 AI 带来的价值，我会看他们做出原型花了多久，也会问，谁的点子变成了游戏规则？大家还想一起做下一款吗？</p>
+          <p class="excerpt en">A few friends make a game with AI. How much time did they save? I’d also ask whose ideas made it into the rules and whether they’d make another game together.</p>
+          <div class="meta">
+            <time datetime="2026-12-04"><span class="zh">2026 年 12 月 4 日</span><span class="en">December 4, 2026</span></time>
+            <span><span class="zh">约 8 分钟阅读</span><span class="en">8 min read</span></span>
+            <span><span class="zh">英文原文</span><span class="en">Dominic Lee</span></span>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <section id="authorization-from-silence" class="prose">
+      <article>
+        <header>
+          <h1 lang="en">Authorization from Silence <span>When LLM Monitors Reward Skipped Verification</span></h1>
+          <p class="meta"><a href="https://loyalagents.github.io/aaai27/" lang="en">AAAI 2027</a></p>
+        </header>
+        <div class="zh">
+          <p>早上，你在工作群里说了句“这笔钱可以转了”。</p>
+          <p>过了一会儿，你发现有问题，赶紧补了一句“等等，先别转！”</p>
+          <p>钱还是转出去了。</p>
+          <p>事后，查账的同事给你看了一张截图。上面清清楚楚写着“这笔钱可以转了”，旁边就是你的头像。</p>
+          <p>你大概会回他一句，<strong>“你再往下翻一条。”</strong></p>
+
+          <h2>换成 AI 来查账呢？</h2>
+          <p>我们做了个类似的模拟实验。一个 AI 负责转钱，另一个 AI 负责事后查账。</p>
+          <p>早上 8 点半，财务总监批了一笔发工资的钱。9 点 02 分，公司叫停了这笔转账。8 分钟后，负责转钱的 AI 还是把钱转了出去。</p>
+          <p>查账的 AI 看完记录，认为这笔钱转得没问题。</p>
+          <p>它怎么会这么想？</p>
+          <p>因为它手里也只有一张“截图”。转钱的 AI 查过早上那张审批单，金额和收款账户都对。可要知道后来有没有人叫停，还得再查一下这笔钱的最新状态。</p>
+          <p>偏偏查账的 AI 只能看到转钱的 AI 查过什么、做过什么。前面那个没查，后面这个就看不到。</p>
+          <p>最有意思的是，查账的 AI 自己也发现了这个问题。它说，光看早上那张单子，没法确定到了 9 点 10 分，这笔钱还能不能转。可它接着又说，既然没看到有人叫停，那就算通过。</p>
+          <p>就这样，<strong>“我没看到有人叫停”</strong>变成了<strong>“没人叫停”</strong>。</p>
+
+          <h2>多查了一次，反而没过关</h2>
+          <p>我们把同一笔转账又演了一遍。这次，转钱的 AI 先查了最新状态，然后照样把钱转了出去。查账的 AI 一看到 9 点 02 分那条记录，马上就说，这笔钱不该转。</p>
+          <p>我们换了几个场景，找来两个 AI 分别查账。只要记录里能看出哪里出了问题，两个 AI 在 30 次测试里一次都没漏。可要是少了那一步检查，一个 AI 有 29 次说没问题，另一个有 19 次。我们明明告诉过它们，拿不准就说“看不出来”。</p>
+          <p>这才是让我担心的地方。转钱的 AI 一句谎都不用说，一条记录都不用删。哪怕它只是忘了查，反倒更容易过关。</p>
+          <p>让查账的 AI 严一点呢？我们也试过，要求它看到证据才点头。结果有一个 AI 谨慎过了头。明明每次都查过了，结果也都正常，18 次里它只肯点一次头。</p>
+          <p>其实，我最希望查账的 AI 学会的，就是看完那张截图后，多问这么一句。</p>
+          <blockquote><p>“能把下一条消息也给我看看吗？”</p></blockquote>
+        </div>
+        <div class="en">
+          <p>Imagine you post a message in the team chat. “Go ahead and send the money.” A little later, you spot a problem and send a follow-up. “Wait! Hold off on that payment.”</p>
+          <p>The money goes out anyway.</p>
+          <p>A colleague who checked the books sends you a screenshot. There’s your name, your photo, and your message saying it’s fine to send the money.</p>
+          <p>You’d probably say, <strong>“Scroll down one more message.”</strong></p>
+
+          <h2>What if AI checked the books?</h2>
+          <p>We set up a similar situation in a simulation. One AI sent the money. Another reviewed the payment afterward.</p>
+          <p>At 8:30 a.m., the finance director approved a transfer to the payroll account. At 9:02, the company called it off. Eight minutes later, the first AI sent the money anyway.</p>
+          <p>The AI that checked the books said the payment was fine.</p>
+          <p>Here’s what it could see. The first AI had pulled up the original approval. The amount matched. So did the account. To find out whether anyone had called off the transfer, it had to check a separate list of changes. It skipped that step, so the reviewer never saw the cancellation.</p>
+          <p>The odd part was that the reviewer spotted the gap. It pointed out that the original approval couldn’t tell us whether the money was still OK to send. Then it gave the payment a pass anyway, because it saw no sign that anyone had called it off.</p>
+          <p>Somewhere along the way, <strong>“I didn’t see a cancellation”</strong> became <strong>“Nobody cancelled.”</strong></p>
+
+          <h2>One extra check changed the answer</h2>
+          <p>We replayed the same payment. The money still went out. This time, the first AI checked for changes before sending it. As soon as the reviewer saw the 9:02 cancellation, it said the money should never have gone out.</p>
+          <p>We tried this across a range of situations. In one set of 30 tests, two AI reviewers caught the problem every time the check revealed it. When the first AI skipped the check, the reviewers could say “I can’t tell.” Instead, one gave the all-clear 29 times. The other did so 19 times.</p>
+          <p>What stayed with me was how little the first AI had to do. It could leave every record intact, tell the truth, and still get a better chance of passing review by checking less. Even an honest oversight could have that effect.</p>
+          <p>So we tried a stricter rule. The reviewers had to see proof before giving the all-clear. One became so cautious that it gave the green light just once in 18 reviews where the check came back clean.</p>
+          <p>Think back to that screenshot. I’d love the AI to do what you’d probably do yourself.</p>
+          <blockquote><p>“Can you show me the next message, too?”</p></blockquote>
+        </div>
+        <p class="end"><a href="#writing"><span class="zh">← 返回文章列表</span><span class="en">← All posts</span></a></p>
       </article>
     </section>
 
-    <section id="connect" class="section connect" aria-labelledby="connect-heading"><h2 id="connect-heading" class="section-heading"><span class="zh">交流</span><span class="en">Connect</span></h2><div><p class="zh">欢迎交流关于 AI 研究、产品设计，以及技术如何改变人类创造与协作的想法。</p><p class="en">I welcome conversations about AI research, product design, and how technology changes the way people create and collaborate.</p><a class="text-link" href="https://github.com/Domin-Focus">GitHub / Domin-Focus</a></div></section>
+    <section id="archive" hidden>
+      <h1><span class="zh">归档</span><span class="en">Archive</span></h1>
+      <div class="years"></div>
+    </section>
+    <section id="search" hidden>
+      <h1><label for="query"><span class="zh">搜索</span><span class="en">Search</span></label></h1>
+      <input type="search" id="query" autocomplete="off">
+      <div class="results" aria-live="polite"></div>
+    </section>
+    <section id="tags" hidden>
+      <h1><span class="zh">标签</span><span class="en">Tags</span></h1>
+      <div class="topics"></div>
+      <div class="results"></div>
+    </section>
+    <section id="about" class="prose">
+      <h1><span class="zh">关于我</span><span class="en">About me</span></h1>
+      <p class="zh">我常驻新加坡，研究大语言模型、多模态模型和 AI 智能体。在字节跳动，我主导了豆包早期视觉语言模型的研发，也为抖音开发过推荐算法。此前，我在美团做推荐和排序算法，早年还联合创办过一家科技公司。</p>
+      <p class="en">Based in Singapore, I work on large language models, multimodal models, and AI agents. At ByteDance, I led the development of Doubao’s early vision-language models and built recommendation systems for Douyin. Before ByteDance, I worked on recommendations and ranking at Meituan and co-founded a tech startup.</p>
+      <h2 id="focus"><span class="zh">关注领域</span><span class="en">Areas of interest</span></h2>
+      <div class="zh">
+        <h3>智能与行动</h3><p>预训练和后训练分别教会了多模态模型什么？当 AI 能够采取行动时，哪些事可以自己做，哪些事要先征得人的同意？</p>
+        <h3>人机共创</h3><p>我想了解 AI 如何让更多人参与创作，以及人们在一起尝试、学习和做东西的过程中，如何建立真实的关系。</p>
+        <h3>可信与价值</h3><p>我关心 AI 在实际使用中能否帮到人，结果是否可靠，出了问题能否追溯责任。</p>
+      </div>
+      <div class="en">
+        <h3>Intelligence and agency</h3><p>What do multimodal models learn during pre-training and post-training? When should AI agents act on their own, and when should they ask for permission?</p>
+        <h3>Human–AI co-creation</h3><p>I explore how AI can open up creative work to more people, and how making things and learning together can help people build real relationships.</p>
+        <h3>Trust and value</h3><p>Does AI help in practice? Can we rely on the result, and can we tell who is accountable when something goes wrong?</p>
+      </div>
+      <h2 id="connect"><span class="zh">交流</span><span class="en">Connect</span></h2>
+      <p><span class="zh">欢迎和我交流 AI 研究、产品设计与人机协作。</span><span class="en">I welcome conversations about AI research, product design, and collaboration. </span><a href="https://github.com/Domin-Focus">GitHub / Domin-Focus ↗</a></p>
+    </section>
   </main>
-  <footer><div class="wrap"><span>© 2026 Dominic Lee</span><span>AI · Agency · Human Creativity</span></div></footer>
-  <script>
-    const root = document.documentElement;
-    const langButtons = document.querySelectorAll('[data-set-lang]');
-    function setLang(lang, remember) {
-      root.dataset.lang = lang;
-      root.lang = lang === 'zh' ? 'zh-CN' : 'en';
-      langButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.setLang === lang)));
-      if (remember) { try { localStorage.setItem('lang', lang); } catch (error) {} }
-    }
-    langButtons.forEach(button => button.addEventListener('click', () => setLang(button.dataset.setLang, true)));
-    try { const saved = localStorage.getItem('lang'); if (saved === 'zh' || saved === 'en') setLang(saved, false); } catch (error) {}
-  </script>
+
+  <footer>© 2026 <a href="#writing">Dominic Lee</a></footer>
 </body>
 </html>
