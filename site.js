@@ -1,9 +1,9 @@
 const root = document.documentElement;
-const home = root.lang === 'zh-CN';
+const bilingual = root.lang === 'zh-CN';
 root.classList.add('js');
 try {
   root.classList.toggle('dark', localStorage.getItem('theme') === 'dark');
-  if (home && localStorage.getItem('lang') === 'en') root.lang = 'en';
+  if (bilingual && localStorage.getItem('lang') === 'en') root.lang = 'en';
 } catch { /* Reading preferences are optional. */ }
 
 function remember(key, value) {
@@ -30,7 +30,24 @@ document.addEventListener('DOMContentLoaded', () => {
     remember('theme', root.classList.toggle('dark') ? 'dark' : 'light');
     labelTheme();
   };
-  if (!home) {
+  function bindLanguage(onChange) {
+    const button = select('.language');
+    const label = () => { button.title = text('Switch to English', '切换至中文'); };
+    label();
+    button.onclick = () => {
+      root.lang = text('en', 'zh-CN');
+      remember('lang', text('zh', 'en'));
+      label();
+      labelTheme();
+      onChange();
+    };
+  }
+  if (!select('#posts')) {
+    if (bilingual) {
+      const title = () => { document.title = select(text('h1 .zh', 'h1 .en')).textContent + ' — Dominic Lee'; };
+      title();
+      bindLanguage(title);
+    }
     const update = () => { select('.back-top').hidden = scrollY < 480; };
     addEventListener('scroll', update, { passive: true });
     update();
@@ -68,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function search() {
     const words = normalize(query.value).trim().split(/\s+/);
     showPosts('#search .results', posts.filter(post => {
-      const content = normalize(post.textContent + ' ' + post.dataset.tags);
+      const content = normalize([post.textContent, post.dataset.subtitle, post.dataset.tags].join(' '));
       return words.every(word => content.includes(word));
     }));
   }
@@ -88,9 +105,11 @@ document.addEventListener('DOMContentLoaded', () => {
         previous = year;
       }
       const link = document.createElement('a');
-      link.href = post.querySelector('a').href;
+      const headline = post.querySelector('h2 a');
+      link.href = headline.href;
       link.className = 'entry';
-      link.append(post.querySelector('h2 a').firstChild.textContent, date.cloneNode(true));
+      const name = headline.querySelector(text('.zh', '.en')) || headline;
+      link.append(name.textContent, date.cloneNode(true));
       years.append(link);
     }
   }
@@ -127,8 +146,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     copy.title = text('复制主页链接', 'Copy homepage link');
     copy.setAttribute('aria-label', copy.title);
-    select('.language').title = text('Switch to English', '切换至中文');
-    document.title = view.id === 'writing' ? title : view.querySelector('h1').innerText + ' — Dominic Lee';
+    const heading = view.querySelector('h1');
+    const name = heading.querySelector(text('.zh', '.en')) || heading.firstChild;
+    document.title = view.id === 'writing' ? title : name.textContent + ' — Dominic Lee';
     if (view.id === 'archive') archive();
     if (view.id === 'tags') tags();
     if (view.id === 'search') {
@@ -140,13 +160,10 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (hash !== 'main') window.scrollTo(0, 0);
   }
 
-  select('.language').onclick = () => {
-    root.lang = text('en', 'zh-CN');
-    remember('lang', text('zh', 'en'));
+  bindLanguage(() => {
     status.textContent = '';
-    labelTheme();
     render();
-  };
+  });
   addEventListener('hashchange', () => {
     if (location.hash !== '#main') render();
   });

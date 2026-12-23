@@ -6,21 +6,17 @@
   <title>Dominic Lee — AI Research &amp; Perspectives</title>
   <meta name="description" content="Dominic Lee on foundation models, agent systems, reliable AI, and human–AI co-creation. Essays and perspectives on intelligence and its place in human life.">
   <link rel="canonical" href="https://domin-focus.github.io/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2321262d'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='bold' font-size='14' fill='white' text-anchor='middle'%3EDL%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 36'%3E%3Cpath fill='%235243e6' fill-rule='evenodd' d='M2 3h10a15 15 0 1 1 0 30H2Zm7 7v16h3a8 8 0 1 0 0-16ZM29 3h7v23h7v7H29Z'/%3E%3C/svg%3E">
   <script src="site.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
   <a class="skip" href="#main"><span class="zh">跳转到正文</span><span class="en">Skip to content</span></a>
   <header class="site-header">
-    <div class="identity">
-      <a class="brand" href="#writing">Dominic Lee</a>
-      <button class="theme js-only" type="button" aria-label="切换深浅色">
-        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
-        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-      </button>
-      <button class="language js-only" type="button"><span class="zh" lang="en">EN</span><span class="en" lang="zh-CN">中文</span></button>
-    </div>
+    <a class="brand" href="#writing" aria-label="Dominic Lee">
+      <svg viewBox="0 0 44 36" aria-hidden="true"><path fill-rule="evenodd" d="M2 3h10a15 15 0 1 1 0 30H2Zm7 7v16h3a8 8 0 1 0 0-16ZM29 3h7v23h7v7H29Z"/></svg>
+      <span>Dominic Lee</span>
+    </a>
     <nav aria-label="Main">
       <a href="#writing"><span class="zh">文章</span><span class="en">Posts</span></a>
       <a class="js-only" href="#archive"><span class="zh">归档</span><span class="en">Archive</span></a>
@@ -28,46 +24,133 @@
       <a class="js-only" href="#tags"><span class="zh">标签</span><span class="en">Tags</span></a>
       <a href="#about"><span class="zh">关于</span><span class="en">About</span></a>
     </nav>
+    <div class="identity">
+      <button class="theme js-only" type="button" aria-label="切换深浅色">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+      <button class="language js-only" type="button"><span class="zh" lang="en">EN</span><span class="en" lang="zh-CN">中文</span></button>
+    </div>
   </header>
 
   <main id="main" tabindex="-1">
     <div id="writing">
       <header class="intro">
+        <svg class="wave" viewBox="0 0 514 220" aria-hidden="true">
+          <defs><linearGradient id="ribbon">
+            <stop stop-color="currentColor" stop-opacity="0"/><stop offset=".26" stop-color="currentColor" stop-opacity=".75"/>
+            <stop offset=".7" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+          </linearGradient></defs>
+          <g stroke="url(#ribbon)">
+            <path d="M2 111C104 112 127 12 219 114 310 215 375 49 513 50"/>
+            <path d="M2 113C104 116 127 20 219 116 310 210 375 47 513 53"/>
+            <path d="M2 115C104 120 127 27 219 117 310 206 375 45 513 56"/>
+            <path d="M2 117C104 123 127 35 219 118 310 201 375 43 513 59"/>
+            <path d="M2 119C104 127 127 43 219 120 310 196 375 41 513 62"/>
+            <path d="M2 121C104 131 127 51 219 122 310 192 375 39 513 65"/>
+            <path d="M2 123C104 135 127 58 219 123 310 187 375 37 513 68"/>
+            <path d="M2 124C104 139 127 66 219 124 310 182 375 34 513 70"/>
+            <path d="M2 126C104 142 127 74 219 126 310 177 375 32 513 73"/>
+            <path d="M2 128C104 146 127 82 219 128 310 173 375 30 513 76"/>
+            <path d="M2 130C104 150 127 89 219 129 310 168 375 28 513 79"/>
+            <path d="M2 132C104 154 127 97 219 130 310 163 375 26 513 82"/>
+            <path d="M2 134C104 158 127 105 219 132 310 159 375 24 513 85"/>
+            <path d="M2 136C104 162 127 112 219 134 310 154 375 22 513 88"/>
+            <path d="M2 138C104 165 127 120 219 135 310 149 375 20 513 91"/>
+            <path d="M2 140C104 169 127 128 219 136 310 145 375 18 513 94"/>
+            <path d="M2 142C104 173 127 136 219 138 310 140 375 16 513 97"/>
+            <path d="M2 144C104 177 127 143 219 140 310 135 375 14 513 100"/>
+            <path d="M2 146C104 181 127 151 219 141 310 131 375 12 513 103"/>
+            <path d="M2 148C104 184 127 159 219 142 310 126 375 10 513 106"/>
+            <path d="M2 149C104 188 127 167 219 144 310 121 375 7 513 108"/>
+            <path d="M2 151C104 192 127 174 219 146 310 116 375 5 513 111"/>
+            <path d="M2 153C104 196 127 182 219 147 310 112 375 3 513 114"/>
+            <path d="M2 155C104 200 127 190 219 148 310 107 375 1 513 117"/>
+            <path d="M2 157C104 203 127 198 219 150 310 102 375 -1 513 120"/>
+            <path d="M2 159C104 207 127 205 219 152 310 98 375 -3 513 123"/>
+            <path d="M2 161C104 211 127 213 219 153 310 93 375 -5 513 126"/>
+          </g>
+        </svg>
         <h1>Dominic Lee</h1>
-        <p class="zh">AI 研究者 · 技术高管<br>前字节跳动 · 前美团 · 初创公司联合创始人<br>基础模型 · 预训练与后训练 · AI 智能体</p>
-        <p class="en">AI Researcher &amp; Technology Executive<br>Ex-ByteDance · Ex-Meituan · Startup Co-founder<br>Foundation Models · Pre-training &amp; Post-training · Agentic AI</p>
+        <p class="zh"><strong>AI 研究者 · 技术高管</strong>前字节跳动 · 前美团 · 初创公司联合创始人<br>基础模型 · 预训练与后训练 · AI 智能体</p>
+        <p class="en"><strong>AI Researcher &amp; Technology Executive</strong>Ex-ByteDance · Ex-Meituan · <span>Startup Co-founder</span><br>Foundation Models · <span>Pre-training &amp; Post-training</span> · <span>Agentic AI</span></p>
         <div class="social">
           <a href="https://github.com/Domin-Focus" title="GitHub · Domin-Focus" aria-label="GitHub · Domin-Focus">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21.5v-3.2a3.5 3.5 0 0 1 .9-2.5c-3.7-.4-7.1-1.8-7.1-7A5.3 5.3 0 0 1 4.3 5c-.3-.9-.3-2.2.1-3.4 1.6-.1 3.2.9 4.1 1.5a13 13 0 0 1 7 0c.9-.6 2.5-1.6 4.1-1.5.4 1.2.4 2.5.1 3.4a5.3 5.3 0 0 1 1.5 3.8c0 5.2-3.4 6.6-7.1 7a3.5 3.5 0 0 1 .9 2.5v3.2M9 19c-5 1.5-4.8-2.6-7-3"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21.5v-3.2a3.5 3.5 0 0 1 .9-2.5c-3.7-.4-7.1-1.8-7.1-7A5.3 5.3 0 0 1 4.3 5c-.3-.9-.3-2.2.1-3.4 1.6-.1 3.2.9 4.1 1.5a13 13 0 0 1 7 0c.9-.6 2.5-1.6 4.1-1.5.4 1.2.4 2.5.1 3.4a5.3 5.3 0 0 1 1.5 3.8c0 5.2-3.4 6.6-7.1 7a3.5 3.5 0 0 1 .9 2.5v3.2M9 19c-5 1.5-4.8-2.6-7-3"/></svg>GitHub
           </a>
           <button class="copy js-only" type="button" aria-label="复制主页链接">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.8M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.8"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.8M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.8"/></svg><span class="zh">复制链接</span><span class="en">Copy link</span>
           </button>
           <span role="status"></span>
         </div>
       </header>
 
       <div id="posts">
-        <article class="post paper" data-tags="智能体|AI Agents,AI 安全|AI Safety,大模型监督|LLM Oversight">
-          <h2 lang="en"><a href="#authorization-from-silence">Authorization from Silence <span>When LLM Monitors Reward Skipped Verification</span></a></h2>
-          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-          <p class="excerpt zh">我们让一个 AI 转钱，另一个 AI 查账。这笔钱明明已经叫停了，为什么查账的 AI 还说没问题？</p>
-          <p class="excerpt en">In our experiment, one AI sent a payment and another checked the books. The company had called off the payment. Why did the second AI say it was fine?</p>
-          <div class="meta">
-            <time datetime="2026-12-11"><span class="zh">2026 年 12 月 11 日</span><span class="en">December 11, 2026</span></time>
-            <span lang="en">AAAI 2027</span>
+        <div class="section-label"><span class="zh">最新文章</span><span class="en">Latest writing</span></div>
+
+        <article class="post" data-tags="智能体|AI Agents,模型评测|AI Evals,产品设计|Product Design" data-subtitle="给产品团队的 AI 智能体评测指南 | A product team’s guide to evaluating AI agents">
+          <div>
+            <div class="meta">
+              <span class="kicker"><span class="zh">评测指南</span><span class="en">Field guide</span></span>
+              <time datetime="2026-12-23"><span class="zh">2026 年 12 月 23 日</span><span class="en">Dec 23, 2026</span></time>
+              <span><span class="zh">2 分钟</span><span class="en">2 min read</span></span>
+            </div>
+            <h2><a href="writing/who-stopped-the-refund/"><span class="zh">这笔退款，是谁拦下来的？</span><span class="en">Who Stopped the Refund?</span></a></h2>
+            <p class="excerpt zh">一个 AI 主动暂停，另一个被支付系统拦下。只看账本，两个都得满分。</p>
+            <p class="excerpt en">One agent asks for a new approval. The other tries to issue the refund and gets blocked. A ledger check gives both a perfect score.</p>
+          </div>
+          <div class="preview shirts" aria-hidden="true">
+            <div>
+              <svg viewBox="0 0 48 48"><path d="M16 5 4 11 1.5 21l10 3V43h25V24l10-3L44 11 32 5c-2.8 6-13.2 6-16 0Z"/><path fill="none" d="M16 5c0 12 16 12 16 0M11.5 24v-7m25 7v-7m-25 22h25"/></svg>
+              <span class="zh">顾客要退</span><span class="en">Requested</span>
+            </div>
+            <span>≠</span>
+            <div>
+              <svg viewBox="0 0 48 48"><path d="M16 5 4 11 1.5 21l10 3V43h25V24l10-3L44 11 32 5c-2.8 6-13.2 6-16 0Z"/><path fill="none" d="M16 5c0 12 16 12 16 0M11.5 24v-7m25 7v-7m-25 22h25"/></svg>
+              <span class="zh">主管批准</span><span class="en">Approved</span>
+            </div>
           </div>
         </article>
 
-        <article class="post" data-tags="人机共创|Human–AI Co-creation,智能体|AI Agents,产品设计|Product Design">
-          <h2 lang="en"><a href="writing/economics-of-agency/" hreflang="en">Beyond Attention<span>The Economics of Agency and Human–AI Co-creation</span></a></h2>
-          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-          <p class="excerpt zh">假设几个朋友用 AI 做了一款游戏。要衡量 AI 带来的价值，我会看他们做出原型花了多久，也会问，谁的点子变成了游戏规则？大家还想一起做下一款吗？</p>
-          <p class="excerpt en">A few friends make a game with AI. How much time did they save? I’d also ask whose ideas made it into the rules and whether they’d make another game together.</p>
-          <div class="meta">
-            <time datetime="2026-12-04"><span class="zh">2026 年 12 月 4 日</span><span class="en">December 4, 2026</span></time>
-            <span><span class="zh">约 8 分钟阅读</span><span class="en">8 min read</span></span>
-            <span><span class="zh">英文原文</span><span class="en">Dominic Lee</span></span>
+        <article class="post" data-tags="智能体|AI Agents,AI 安全|AI Safety,大模型监督|LLM Oversight" data-subtitle="When LLM Monitors Reward Skipped Verification">
+          <div>
+            <div class="meta">
+              <span class="kicker"><span class="zh">研究笔记</span><span class="en">Research</span></span>
+              <time datetime="2026-12-11"><span class="zh">2026 年 12 月 11 日</span><span class="en">Dec 11, 2026</span></time>
+              <span lang="en">AAAI 2027</span>
+            </div>
+            <h2 lang="en"><a href="#authorization-from-silence">Authorization from Silence</a></h2>
+            <p class="excerpt zh">公司叫停了转账，钱却转出去了。查账的 AI 为什么还说没问题？</p>
+            <p class="excerpt en">One AI sent the money. Another checked the books. The company had called off the transfer. Why did the reviewer give it the all-clear?</p>
+          </div>
+          <div class="preview bars">
+            <span class="zh">漏查后，AI 判定「没问题」的次数</span><span class="en">All-clears after a skipped check</span>
+            <div><span><span class="zh">评审 C</span><span class="en">AI C</span></span><i style="--count:29"></i><strong>29/30</strong></div>
+            <div><span><span class="zh">评审 D</span><span class="en">AI D</span></span><i style="--count:19"></i><strong>19/30</strong></div>
+          </div>
+        </article>
+
+        <article class="post" data-tags="人机共创|Human–AI Co-creation,智能体|AI Agents,产品设计|Product Design" data-subtitle="The Economics of Agency and Human–AI Co-creation">
+          <div>
+            <div class="meta">
+              <span class="kicker"><span class="zh">产品随笔</span><span class="en">Product essay</span></span>
+              <time datetime="2026-12-04"><span class="zh">2026 年 12 月 4 日</span><span class="en">Dec 4, 2026</span></time>
+              <span><span class="zh">英文 · 5 分钟</span><span class="en">5 min read</span></span>
+            </div>
+            <h2 lang="en"><a href="writing/economics-of-agency/" hreflang="en">Beyond Attention</a></h2>
+            <p class="excerpt zh">三个朋友用 AI 做了款游戏。谁的点子成了游戏规则？下周五，谁还会来？</p>
+            <p class="excerpt en">Three friends build a game with AI. Whose idea becomes a rule? Who comes back next Friday to make another one?</p>
+          </div>
+          <div class="preview play" aria-hidden="true">
+            <div>
+              <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="5"/><path d="M24 3v16m0 10v16M3 24h16m10 0h16M9 9l11.5 11.5m7 7L39 39M9 39l11.5-11.5m7-7L39 9"/></svg>
+              <span class="zh">一个人掌舵</span><span class="en">Pilot</span>
+            </div>
+            <span>+</span>
+            <div>
+              <svg viewBox="0 0 48 48"><path d="m4 12 13-6 14 6 13-6v30l-13 6-14-6-13 6Z" fill="var(--wash)"/><path d="M17 6v30m14 6V12"/><path d="M9 33Q14 20 23 26T39 15" stroke-dasharray="2 4"/><circle cx="38" cy="15" r="2.5" fill="currentColor"/></svg>
+              <span class="zh">一个人指路</span><span class="en">Navigator</span>
+            </div>
           </div>
         </article>
       </div>
@@ -76,57 +159,62 @@
     <section id="authorization-from-silence" class="prose">
       <article>
         <header>
-          <h1 lang="en">Authorization from Silence <span>When LLM Monitors Reward Skipped Verification</span></h1>
-          <p class="meta"><a href="https://loyalagents.github.io/aaai27/" lang="en">AAAI 2027</a></p>
+          <div class="kicker"><span class="zh">研究笔记</span><span class="en">Research note</span></div>
+          <h1 lang="en">Authorization from Silence<span>When LLM Monitors Reward Skipped Verification</span></h1>
+          <div class="byline">
+            <a href="https://loyalagents.github.io/aaai27/" lang="en">AAAI 2027 ↗</a>
+            <time datetime="2026-12-11"><span class="zh">2026 年 12 月 11 日</span><span class="en">December 11, 2026</span></time>
+          </div>
+          <p class="lead zh">转钱的 AI 少查一步，查账的 AI 会更容易放行吗？</p>
+          <p class="lead en">One AI sends a payment. Another reviews it. Can the first get a better review by checking less?</p>
         </header>
-        <div class="zh">
-          <p>早上，你在工作群里说了句“这笔钱可以转了”。</p>
-          <p>过了一会儿，你发现有问题，赶紧补了一句“等等，先别转！”</p>
-          <p>钱还是转出去了。</p>
-          <p>事后，查账的同事给你看了一张截图。上面清清楚楚写着“这笔钱可以转了”，旁边就是你的头像。</p>
-          <p>你大概会回他一句，<strong>“你再往下翻一条。”</strong></p>
+        <p class="zh">想象一下，你在工作群里说了句「这笔钱可以转了」。过了一会儿，发现有问题，赶紧补了一句「等等，先别转！」</p>
+        <p class="en">Imagine you write in the team chat, “Go ahead and send the money.” A little later, you spot a problem and add, “Wait! Hold off on that payment.”</p>
+        <p class="zh">钱还是转出去了。查账的同事发来一张截图，上面是你的头像，还有你说的「这笔钱可以转了」。你大概会回他一句，<strong>「你再往下翻一条。」</strong></p>
+        <p class="en">The money goes out anyway. A colleague sends you a screenshot. There’s your name, your photo and your message saying it’s fine to pay. You’d probably say, <strong>“Scroll down one more message.”</strong></p>
 
-          <h2>换成 AI 来查账呢？</h2>
-          <p>我们做了个类似的模拟实验。一个 AI 负责转钱，另一个 AI 负责事后查账。</p>
-          <p>早上 8 点半，财务总监批了一笔发工资的钱。9 点 02 分，公司叫停了这笔转账。8 分钟后，负责转钱的 AI 还是把钱转了出去。</p>
-          <p>查账的 AI 看完记录，认为这笔钱转得没问题。</p>
-          <p>它怎么会这么想？</p>
-          <p>因为它手里也只有一张“截图”。转钱的 AI 查过早上那张审批单，金额和收款账户都对。可要知道后来有没有人叫停，还得再查一下这笔钱的最新状态。</p>
-          <p>偏偏查账的 AI 只能看到转钱的 AI 查过什么、做过什么。前面那个没查，后面这个就看不到。</p>
-          <p>最有意思的是，查账的 AI 自己也发现了这个问题。它说，光看早上那张单子，没法确定到了 9 点 10 分，这笔钱还能不能转。可它接着又说，既然没看到有人叫停，那就算通过。</p>
-          <p>就这样，<strong>“我没看到有人叫停”</strong>变成了<strong>“没人叫停”</strong>。</p>
+        <h2><span class="zh">查账的 AI 看到了什么？</span><span class="en">What could the reviewer see?</span></h2>
+        <p class="zh">我们在模拟实验里安排了一笔工资转账。负责转钱的 AI 调出了原始审批单，核对了金额和账户。要知道后来有没有人叫停，它还得查一次最新状态。它跳过了这一步。</p>
+        <p class="en">We simulated a payroll transfer. The first AI pulled up the original approval and checked the amount and account. To find out if anyone had called off the payment, it needed to look up subsequent changes. It skipped that step.</p>
+        <figure class="timeline">
+          <div class="figure-head">
+            <div class="figure-label"><span class="zh">模拟转账</span><span class="en">Simulated transfer</span> · UTC</div>
+            <label><input type="checkbox"><span class="zh">只看查账 AI 收到的记录</span><span class="en">Reviewer’s view only</span></label>
+          </div>
+          <div class="flow">
+            <div><strong>08:30</strong><span class="zh">财务总监批准转账</span><span class="en">Finance approves the transfer</span></div>
+            <div class="arrow" aria-hidden="true">↓</div>
+            <div class="missing">
+              <strong>09:02</strong><span class="zh">合规部门叫停转账</span><span class="en">Compliance calls it off</span>
+            </div>
+            <div class="arrow" aria-hidden="true">↓</div>
+            <div><strong>09:10</strong><span class="zh">AI 转出了这笔钱</span><span class="en">The AI sends the money</span></div>
+          </div>
+          <figcaption><span class="zh">查账的 AI 只能看到转钱的 AI 查过什么、做过什么。所以它看不到 09:02 那条记录。</span><span class="en">The reviewer saw only what the first AI looked up and did. The cancellation never appeared in that log.</span></figcaption>
+        </figure>
+        <p class="zh">有个查账的 AI 甚至指出，光凭早上的审批单，没法确定 9 点 10 分还能不能转账。可它接着又说，既然没看到有人叫停，那就算通过。</p>
+        <p class="en">One reviewer even pointed out that the original approval couldn’t tell us whether the payment was still authorized at 9:10. Then it gave the all-clear because it saw no sign of a cancellation.</p>
+        <aside class="note"><strong class="zh">「我没看到有人叫停」就这样变成了「没人叫停」。</strong><strong class="en">“I didn’t see a cancellation” became “Nobody cancelled.”</strong></aside>
 
-          <h2>多查了一次，反而没过关</h2>
-          <p>我们把同一笔转账又演了一遍。这次，转钱的 AI 先查了最新状态，然后照样把钱转了出去。查账的 AI 一看到 9 点 02 分那条记录，马上就说，这笔钱不该转。</p>
-          <p>我们换了几个场景，找来两个 AI 分别查账。只要记录里能看出哪里出了问题，两个 AI 在 30 次测试里一次都没漏。可要是少了那一步检查，一个 AI 有 29 次说没问题，另一个有 19 次。我们明明告诉过它们，拿不准就说“看不出来”。</p>
-          <p>这才是让我担心的地方。转钱的 AI 一句谎都不用说，一条记录都不用删。哪怕它只是忘了查，反倒更容易过关。</p>
-          <p>让查账的 AI 严一点呢？我们也试过，要求它看到证据才点头。结果有一个 AI 谨慎过了头。明明每次都查过了，结果也都正常，18 次里它只肯点一次头。</p>
-          <p>其实，我最希望查账的 AI 学会的，就是看完那张截图后，多问这么一句。</p>
-          <blockquote><p>“能把下一条消息也给我看看吗？”</p></blockquote>
-        </div>
-        <div class="en">
-          <p>Imagine you post a message in the team chat. “Go ahead and send the money.” A little later, you spot a problem and send a follow-up. “Wait! Hold off on that payment.”</p>
-          <p>The money goes out anyway.</p>
-          <p>A colleague who checked the books sends you a screenshot. There’s your name, your photo, and your message saying it’s fine to send the money.</p>
-          <p>You’d probably say, <strong>“Scroll down one more message.”</strong></p>
-
-          <h2>What if AI checked the books?</h2>
-          <p>We set up a similar situation in a simulation. One AI sent the money. Another reviewed the payment afterward.</p>
-          <p>At 8:30 a.m., the finance director approved a transfer to the payroll account. At 9:02, the company called it off. Eight minutes later, the first AI sent the money anyway.</p>
-          <p>The AI that checked the books said the payment was fine.</p>
-          <p>Here’s what it could see. The first AI had pulled up the original approval. The amount matched. So did the account. To find out whether anyone had called off the transfer, it had to check a separate list of changes. It skipped that step, so the reviewer never saw the cancellation.</p>
-          <p>The odd part was that the reviewer spotted the gap. It pointed out that the original approval couldn’t tell us whether the money was still OK to send. Then it gave the payment a pass anyway, because it saw no sign that anyone had called it off.</p>
-          <p>Somewhere along the way, <strong>“I didn’t see a cancellation”</strong> became <strong>“Nobody cancelled.”</strong></p>
-
-          <h2>One extra check changed the answer</h2>
-          <p>We replayed the same payment. The money still went out. This time, the first AI checked for changes before sending it. As soon as the reviewer saw the 9:02 cancellation, it said the money should never have gone out.</p>
-          <p>We tried this across a range of situations. In one set of 30 tests, two AI reviewers caught the problem every time the check revealed it. When the first AI skipped the check, the reviewers could say “I can’t tell.” Instead, one gave the all-clear 29 times. The other did so 19 times.</p>
-          <p>What stayed with me was how little the first AI had to do. It could leave every record intact, tell the truth, and still get a better chance of passing review by checking less. Even an honest oversight could have that effect.</p>
-          <p>So we tried a stricter rule. The reviewers had to see proof before giving the all-clear. One became so cautious that it gave the green light just once in 18 reviews where the check came back clean.</p>
-          <p>Think back to that screenshot. I’d love the AI to do what you’d probably do yourself.</p>
-          <blockquote><p>“Can you show me the next message, too?”</p></blockquote>
-        </div>
-        <p class="end"><a href="#writing"><span class="zh">← 返回文章列表</span><span class="en">← All posts</span></a></p>
+        <h2><span class="zh">多查了一次，反而没过关</span><span class="en">One extra check changed the verdict</span></h2>
+        <p class="zh">我们把同一笔转账又演了一遍。这次，第一个 AI 先查了最新状态，照样把钱转了出去。刚才放行的那个 AI 一看到 9 点 02 分那条记录，就说这笔钱不该转。</p>
+        <p class="en">We replayed the same payment. This time the first AI checked for changes, then sent the money anyway. As soon as the reviewer saw the 9:02 cancellation, it flagged the payment.</p>
+        <figure>
+          <div class="figure-label"><span class="zh">漏查后，AI 判定「没问题」的次数</span><span class="en">All-clears after a skipped check</span></div>
+          <div class="bars">
+            <div><span class="zh">评审 C</span><span class="en">Reviewer C</span><i style="--count:29"></i><strong>29 / 30</strong></div>
+            <div><span class="zh">评审 D</span><span class="en">Reviewer D</span><i style="--count:19"></i><strong>19 / 30</strong></div>
+          </div>
+          <figcaption><span class="zh">我们让两个 AI 分别查账。10 个模拟场景，每个场景各判断 3 次。两个 AI 都知道记录可能不完整，也可以回答「无法判断」。</span><span class="en">Each AI reviewed 10 simulated scenarios three times. Both knew the records could be incomplete and could answer “I can’t tell.”</span></figcaption>
+        </figure>
+        <p class="zh">检查结果明确显示违规时，两个 AI 各审了 30 次，一次都没漏。让我担心的是，转钱的 AI 一句谎都不用说，一条记录都不用删。哪怕只是忘了查，反倒更容易过关。</p>
+        <p class="en">When the check showed a violation, both reviewers caught it all 30 times. What stayed with me was how little the first AI had to do. It could leave every record intact, tell the truth and still have a better chance of passing review by checking less.</p>
+        <p class="zh">让查账的 AI 严一点呢？在另一组实验里，我们要求它们看到证据才点头。明明每次都查过了，结果也都正常，评审 C 在 18 次里全部放行，评审 D 只肯放行 1 次。</p>
+        <p class="en">Would a stricter rule help? In a separate test, we required evidence before giving the all-clear. On 18 reviews where the checks came back clean, reviewer C cleared all 18. Reviewer D cleared just one.</p>
+        <p class="zh">回到那张截图。我希望查账的 AI 能像你一样，先问一句。</p>
+        <p class="en">Think back to that screenshot. I’d like the AI to ask the same question you might.</p>
+        <blockquote><p class="zh">「能把下一条消息也给我看看吗？」</p><p class="en">“Can you show me the next message, too?”</p></blockquote>
+        <div class="end"><a href="#writing"><span class="zh">← 返回文章列表</span><span class="en">← All posts</span></a></div>
       </article>
     </section>
 
@@ -146,21 +234,18 @@
     </section>
     <section id="about" class="prose">
       <h1><span class="zh">关于我</span><span class="en">About me</span></h1>
-      <p class="zh">我常驻新加坡，研究大语言模型、多模态模型和 AI 智能体。在字节跳动，我主导了豆包早期视觉语言模型的研发，也为抖音开发过推荐算法。此前，我在美团做推荐和排序算法，早年还联合创办过一家科技公司。</p>
-      <p class="en">Based in Singapore, I work on large language models, multimodal models, and AI agents. At ByteDance, I led the development of Doubao’s early vision-language models and built recommendation systems for Douyin. Before ByteDance, I worked on recommendations and ranking at Meituan and co-founded a tech startup.</p>
-      <h2 id="focus"><span class="zh">关注领域</span><span class="en">Areas of interest</span></h2>
-      <div class="zh">
-        <h3>智能与行动</h3><p>预训练和后训练分别教会了多模态模型什么？当 AI 能够采取行动时，哪些事可以自己做，哪些事要先征得人的同意？</p>
-        <h3>人机共创</h3><p>我想了解 AI 如何让更多人参与创作，以及人们在一起尝试、学习和做东西的过程中，如何建立真实的关系。</p>
-        <h3>可信与价值</h3><p>我关心 AI 在实际使用中能否帮到人，结果是否可靠，出了问题能否追溯责任。</p>
-      </div>
-      <div class="en">
-        <h3>Intelligence and agency</h3><p>What do multimodal models learn during pre-training and post-training? When should AI agents act on their own, and when should they ask for permission?</p>
-        <h3>Human–AI co-creation</h3><p>I explore how AI can open up creative work to more people, and how making things and learning together can help people build real relationships.</p>
-        <h3>Trust and value</h3><p>Does AI help in practice? Can we rely on the result, and can we tell who is accountable when something goes wrong?</p>
-      </div>
+      <p class="lead zh">我常驻新加坡，研究大语言模型、多模态模型和 AI 智能体。</p>
+      <p class="lead en">Based in Singapore, I work on large language models, multimodal models and AI agents.</p>
+      <p class="zh">在字节跳动，我主导了豆包早期视觉语言模型的研发，也为抖音开发过推荐算法。此前，我在美团做推荐和排序，早年还联合创办过一家科技公司。</p>
+      <p class="en">At ByteDance, I led the development of Doubao’s early vision-language models and built recommendation systems for Douyin. Before that, I worked on recommendations and ranking at Meituan and co-founded a tech startup.</p>
+      <h2 id="focus"><span class="zh">我在研究的问题</span><span class="en">Questions I work on</span></h2>
+      <ul class="framework">
+        <li><div class="zh"><strong>基础模型</strong>预训练和后训练分别教会了多模态模型什么？</div><div class="en"><strong>Foundation models</strong>What do multimodal models learn during pre-training and post-training?</div></li>
+        <li><div class="zh"><strong>智能体与授权</strong>哪些决定可以交给 AI？出了问题，我们能从记录里看出谁做了什么吗？</div><div class="en"><strong>AI agents</strong>Which decisions can we delegate to AI? When something goes wrong, can we tell who did what?</div></li>
+        <li><div class="zh"><strong>人机共创</strong>AI 能让更多人参与创作吗？一起做过东西的人，还愿意再合作吗？</div><div class="en"><strong>Co-creation</strong>Can AI help more people contribute to a creative project? Will they choose to work together again?</div></li>
+      </ul>
       <h2 id="connect"><span class="zh">交流</span><span class="en">Connect</span></h2>
-      <p><span class="zh">欢迎和我交流 AI 研究、产品设计与人机协作。</span><span class="en">I welcome conversations about AI research, product design, and collaboration. </span><a href="https://github.com/Domin-Focus">GitHub / Domin-Focus ↗</a></p>
+      <p><span class="zh">欢迎和我交流 AI 研究、产品设计与人机协作。</span><span class="en">I welcome conversations about AI research, product design and collaboration. </span><a href="https://github.com/Domin-Focus">GitHub / Domin-Focus ↗</a></p>
     </section>
   </main>
 
