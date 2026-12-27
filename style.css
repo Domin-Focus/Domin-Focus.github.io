@@ -232,6 +232,85 @@ main > section > h1 { margin-bottom: 28px; }
 .references { font-size: 16px; }
 .end { border-top: 1px solid var(--rule); margin-top: 40px; padding-top: 18px; line-height: 2; }
 
+/* Try the review before reading the outcome */
+.try-review { position: relative; display: inline-block; margin-top: 10px; color: var(--accent); font-size: 15px; font-weight: 600; }
+.try-review:hover, #review a:hover, #review button:not([value]):hover { text-decoration: underline; }
+#review { max-width: 660px; color: var(--text); }
+#review h1 { color: var(--ink); font-size: clamp(27px, 4vw, 38px); margin: 15px 0 8px; }
+#review a, .review-reset, .review-copy { color: var(--accent); font-size: 15px; font-weight: 550; }
+.review-log { border: 1px solid var(--edge); border-radius: 16px; margin: 24px 0 18px; overflow: hidden; background: var(--surface); }
+.review-log > div { display: flex; align-items: center; gap: 20px; padding: 18px 22px; font-size: 17px; }
+.review-log > div + div { border-top: 1px solid var(--rule); }
+.review-log time { font: 600 17px ui-monospace, monospace; color: var(--ink); }
+.review-log .review-missing { background: var(--caution); color: var(--warn); font-weight: 600; }
+.review-missing time { color: inherit; }
+.review-options { display: flex; gap: 10px; }
+.review-options button {
+  flex: 1; min-height: 48px; padding: 8px; border-radius: 11px; color: var(--accent);
+  border: 1px solid var(--edge); font-weight: 550; background: var(--tint);
+}
+.review-options button:hover { border-color: var(--accent); }
+.review-options [aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.review-feedback { padding: 16px 20px; border-radius: 12px; background: var(--wash); margin: 22px 0; line-height: 1.75; }
+#review details { padding-bottom: 10px; line-height: 1.75; border-bottom: 1px solid var(--rule); }
+#review summary { padding: 10px 0 0; font-weight: 600; color: var(--ink); cursor: pointer; }
+#review details[open] summary { padding-bottom: 8px; color: var(--accent); }
+.review-foot, .review-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 20px; }
+.review-foot, .review-status { color: var(--muted); font-size: 14px; }
+.review-status:not(:empty) { margin-top: 8px; }
+@media (max-width: 520px) {
+  .review-log > div { padding: 15px 14px; gap: 14px; font-size: 16px; }
+  .review-options { gap: 6px; }
+  .review-options button { padding: 6px 3px; font-size: 15px; }
+  html[lang="en"] .review-options { flex-direction: column; }
+}
+
+/* Chat with Dominic’s AI */
+.social a[href="#ask"] { color: var(--accent); font-weight: 600; }
+.social a[href="#ask"]:hover, .ask-clear:hover { text-decoration: underline; }
+.review-intro a { display: inline-block; }
+#authorization-from-silence .end { display: flex; justify-content: space-between; gap: 6px 24px; flex-wrap: wrap; }
+#ask { max-width: 680px; color: var(--text); }
+.ask-head, #ask form { display: flex; gap: 10px; align-items: center; }
+.ask-head { justify-content: space-between; margin-bottom: 12px; }
+#ask h1 { font-size: clamp(26px, 5vw, 38px); color: var(--ink); }
+.ask-clear { flex-shrink: 0; min-height: 40px; color: var(--accent); font-size: 14px; }
+.ask-welcome { font-size: 18px; line-height: 1.65; text-wrap: pretty; }
+.ask-prompts { display: grid; justify-items: start; gap: 9px; margin: 24px 0; }
+.ask-prompts button {
+  font-size: 15px; line-height: 1.5; text-align: start; color: var(--accent);
+  padding: 10px 15px; border: 1px solid var(--edge); border-radius: 14px; background: var(--tint);
+}
+.ask-prompts button:hover { background: var(--wash); border-color: var(--accent); }
+.ask-log { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.75; }
+.ask-log strong {
+  display: block; width: fit-content; max-width: 90%; margin: 24px 0 14px auto; padding: 9px 16px;
+  background: var(--wash); border-radius: 15px 15px 3px; font-weight: 500; scroll-margin-top: 24px;
+}
+.ask-log div { padding-right: 5%; scroll-margin-block: 20px; }
+#ask form {
+  border: 1px solid var(--edge); border-radius: 14px; padding: 12px;
+  margin-top: 24px; align-items: flex-end; background: var(--surface);
+}
+#ask form:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--wash); }
+#ask textarea {
+  flex: 1; min-width: 0; font: inherit; line-height: 1.5; padding: 2px 4px;
+  border: 0; outline: 0; background: transparent; color: var(--ink); resize: vertical;
+}
+#ask textarea::placeholder { color: var(--muted); }
+#ask [type=submit] { font-weight: 550; color: var(--surface); background: var(--accent); padding: 9px 18px; border-radius: 9px; }
+#ask [type=submit]:disabled { color: var(--muted); background: var(--wash); cursor: default; }
+#ask [role=status]:not(:empty) { color: var(--accent); margin-top: 8px; font-size: 14px; }
+#ask-notice { color: var(--muted); font-size: 13px; margin-top: 12px; line-height: 1.6; text-wrap: pretty; }
+@media (max-width: 520px) {
+  .social:has(a[href="#ask"]:not([hidden])) { column-gap: 14px; }
+  .ask-welcome { font-size: 16px; }
+  .ask-prompts button { width: 100%; }
+  #ask form { flex-direction: column; align-items: stretch; gap: 6px; }
+  #ask textarea { flex: none; }
+  #ask [type=submit] { align-self: flex-end; }
+}
+
 @media screen and (max-width: 940px) {
   .wave { width: 40%; }
   .back-top { position: absolute; right: 0; bottom: 16px; }
@@ -295,6 +374,6 @@ main > section > h1 { margin-bottom: 28px; }
 
 @media print {
   body { background: white; }
-  .timeline label, .back-top { display: none; }
+  .timeline label, .back-top, #ask { display: none; }
   figure, blockquote, aside { break-inside: avoid; }
 }

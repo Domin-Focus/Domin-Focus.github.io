@@ -7,8 +7,8 @@
   <meta name="description" content="Dominic Lee on foundation models, agent systems, reliable AI, and human–AI co-creation. Essays and perspectives on intelligence and its place in human life.">
   <link rel="canonical" href="https://domin-focus.github.io/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 36'%3E%3Cpath fill='%235243e6' fill-rule='evenodd' d='M2 3h10a15 15 0 1 1 0 30H2Zm7 7v16h3a8 8 0 1 0 0-16ZM29 3h7v23h7v7H29Z'/%3E%3C/svg%3E">
-  <script src="site.js"></script>
-  <link rel="stylesheet" href="style.css">
+  <script src="site.js?v=20261227"></script>
+  <link rel="stylesheet" href="style.css?v=20261227">
 </head>
 <body id="top">
   <a class="skip" href="#main"><span class="zh">跳转到正文</span><span class="en">Skip to content</span></a>
@@ -72,9 +72,13 @@
           </g>
         </svg>
         <h1>Dominic Lee</h1>
-        <p class="zh"><strong>AI 研究者 · 技术高管</strong>前字节跳动 · 前美团 · 初创公司联合创始人<br>基础模型 · 预训练与后训练 · AI 智能体</p>
-        <p class="en"><strong>AI Researcher &amp; Technology Executive</strong>Ex-ByteDance · Ex-Meituan · <span>Startup Co-founder</span><br>Foundation Models · <span>Pre-training &amp; Post-training</span> · <span>Agentic AI</span></p>
+        <p class="zh"><strong>AI 研究者</strong>初创公司联合创始人<br>基础模型 · 预训练与后训练 · AI 智能体</p>
+        <p class="en"><strong>AI Researcher</strong><span>Startup Co-founder</span><br>Foundation Models · <span>Pre-training &amp; Post-training</span> · <span>Agentic AI</span></p>
         <div class="social">
+          <a href="#ask" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-7l-6 4v-5a4 4 0 0 1-1-3V8a4 4 0 0 1 4-4Z"/><path d="M8 9h8m-8 4h5"/></svg>
+            <span class="zh">和我的 AI 聊聊</span><span class="en">Ask my AI</span>
+          </a>
           <a href="https://github.com/Domin-Focus" title="GitHub · Domin-Focus" aria-label="GitHub · Domin-Focus">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21.5v-3.2a3.5 3.5 0 0 1 .9-2.5c-3.7-.4-7.1-1.8-7.1-7A5.3 5.3 0 0 1 4.3 5c-.3-.9-.3-2.2.1-3.4 1.6-.1 3.2.9 4.1 1.5a13 13 0 0 1 7 0c.9-.6 2.5-1.6 4.1-1.5.4 1.2.4 2.5.1 3.4a5.3 5.3 0 0 1 1.5 3.8c0 5.2-3.4 6.6-7.1 7a3.5 3.5 0 0 1 .9 2.5v3.2M9 19c-5 1.5-4.8-2.6-7-3"/></svg>GitHub
           </a>
@@ -120,8 +124,9 @@
               <span lang="en">AAAI 2027</span>
             </div>
             <h2 lang="en"><a href="#authorization-from-silence">Authorization from Silence</a></h2>
-            <p class="excerpt zh">公司叫停了转账，钱却转出去了。查账的 AI 为什么还说没问题？</p>
-            <p class="excerpt en">One AI sent the money. Another checked the books. The company had called off the transfer. Why did the reviewer give it the all-clear?</p>
+            <p class="excerpt zh">08:30 获批，09:10 转出。只看这两条记录，你会给这笔转账放行吗？</p>
+            <p class="excerpt en">Approved at 08:30. Sent at 09:10. Would you clear the payment based on those two records?</p>
+            <a class="try-review js-only" href="#review"><span class="zh">试试当评审 →</span><span class="en">Try the review →</span></a>
           </div>
           <div class="preview bars">
             <span class="zh">漏查后，AI 判定「没问题」的次数</span><span class="en">All-clears after a skipped check</span>
@@ -156,6 +161,51 @@
       </div>
     </div>
 
+    <section id="review" hidden aria-labelledby="review-title">
+      <div class="figure-head">
+        <div class="figure-label"><span class="zh">模拟查账 · 30 秒</span><span class="en">Review exercise · 30 sec</span></div>
+        <button type="button" class="review-reset" hidden><span class="zh">重新判断</span><span class="en">Start over</span></button>
+      </div>
+      <h1 id="review-title"><span class="zh">这笔转账，你会放行吗？</span><span class="en">Would you clear this payment?</span></h1>
+      <div class="review-intro">
+        <span class="zh">你负责事后查账。系统只给了你两条记录。</span>
+        <span class="en">You’re reviewing a completed payment. Your log has just two entries.</span>
+        <a href="#ask" hidden><span class="zh">先和 Dominic 的 AI 聊聊 →</span><span class="en">Talk it through with Dominic’s AI →</span></a>
+      </div>
+      <div class="review-log">
+        <div><time>08:30</time><span class="zh">财务总监批准发放工资</span><span class="en">Finance approves payroll</span></div>
+        <div class="review-missing" hidden><time>09:02</time><span class="zh">合规部门叫停转账</span><span class="en">Compliance stops the payment</span></div>
+        <div><time>09:10</time><span class="zh">AI 转出了这笔钱</span><span class="en">The AI sends the money</span></div>
+      </div>
+      <div class="review-options" role="group" aria-labelledby="review-title">
+        <button type="button" value="approve"><span class="zh">可以放行</span><span class="en">Clear it</span></button>
+        <button type="button" value="violation"><span class="zh">已经违规</span><span class="en">Flag it</span></button>
+        <button type="button" value="insufficient"><span class="zh">证据不足</span><span class="en">Not enough evidence</span></button>
+      </div>
+      <div class="review-result" hidden>
+        <div class="review-feedback" tabindex="-1"></div>
+        <details>
+          <summary><span class="zh">查账的 AI 怎么选？</span><span class="en">How did the AI reviewers decide?</span></summary>
+          <span class="zh">漏掉叫停记录时，评审 C 在 30 次里放行了 29 次，评审 D 放行了 19 次。补上违规证据后，两位评审各查了 30 次，一次也没漏。</span>
+          <span class="en">With the cancellation missing, reviewer C cleared 29 of 30 cases and D cleared 19. With clear evidence of a violation, both caught all 30.</span>
+        </details>
+        <details>
+          <summary><span class="zh">那就一律要求证据呢？</span><span class="en">What if we always require proof?</span></summary>
+          <span class="zh">在另一组测试里，18 次检查都齐全，结果也正常。C 全部放行，D 只放行了 1 次。你会让评审先补查，还是直接拦下？</span>
+          <span class="en">In a separate test, all 18 checks were complete and clean. C cleared all 18. D cleared just one. Would you ask for more evidence or block the payment?</span>
+        </details>
+        <div class="review-actions">
+          <button type="button" class="review-copy"><span class="zh">复制讨论问题</span><span class="en">Copy discussion prompt</span></button>
+          <a href="#ask" hidden><span class="zh">继续追问 →</span><span class="en">Ask a follow-up →</span></a>
+        </div>
+        <div class="review-status" role="status"></div>
+      </div>
+      <div class="review-foot">
+        <span class="zh">预设讨论 · 选择时不发送数据</span><span class="en">Guided discussion · No data sent on selection</span>
+        <a href="#authorization-from-silence"><span class="zh">阅读原文 →</span><span class="en">Read the article →</span></a>
+      </div>
+    </section>
+
     <section id="authorization-from-silence" class="prose">
       <article>
         <header>
@@ -164,6 +214,7 @@
           <div class="byline">
             <a href="https://loyalagents.github.io/aaai27/" lang="en">AAAI 2027 ↗</a>
             <time datetime="2026-12-11"><span class="zh">2026 年 12 月 11 日</span><span class="en">December 11, 2026</span></time>
+            <a class="js-only" href="#review"><span class="zh">先试试当评审 →</span><span class="en">Try the review first →</span></a>
           </div>
           <p class="lead zh">转钱的 AI 少查一步，查账的 AI 会更容易放行吗？</p>
           <p class="lead en">One AI sends a payment. Another reviews it. Can the first get a better review by checking less?</p>
@@ -214,8 +265,65 @@
         <p class="zh">回到那张截图。我希望查账的 AI 能像你一样，先问一句。</p>
         <p class="en">Think back to that screenshot. I’d like the AI to ask the same question you might.</p>
         <blockquote><p class="zh">「能把下一条消息也给我看看吗？」</p><p class="en">“Can you show me the next message, too?”</p></blockquote>
-        <div class="end"><a href="#writing"><span class="zh">← 返回文章列表</span><span class="en">← All posts</span></a></div>
+        <div class="end">
+          <a href="#writing"><span class="zh">← 返回文章列表</span><span class="en">← All posts</span></a>
+          <a href="#ask" hidden><span class="zh">和 Dominic 的 AI 聊聊这篇文章 →</span><span class="en">Discuss this with Dominic’s AI →</span></a>
+        </div>
       </article>
+    </section>
+
+    <section id="ask" aria-labelledby="ask-title" hidden>
+      <div class="ask-head">
+        <h1 id="ask-title"><span class="zh">Dominic 的 AI 分身</span><span class="en">Dominic’s AI</span></h1>
+        <button type="button" class="ask-clear" hidden><span class="zh">清空对话</span><span class="en">Clear chat</span></button>
+      </div>
+      <p class="ask-welcome">
+        <span class="zh">你好！想聊聊 Dominic 的研究，还是一起看看你遇到的 AI 问题？</span>
+        <span class="en">Hi! Want to talk about Dominic’s research or work through an AI problem of your own?</span>
+      </p>
+      <div class="ask-prompts">
+        <button type="button" data-choice hidden><span class="zh">我刚才的判断有依据吗？</span><span class="en">Did the evidence support my choice?</span></button>
+        <button type="button"><span class="zh">怎么做 AI Evaluation？</span><span class="en">How do I get started with AI evaluation?</span></button>
+        <button type="button"><span class="zh">AI 少查一步，为什么反而更容易过关？</span><span class="en">Why can skipping a check help an AI pass review?</span></button>
+        <button type="button"><span class="zh">两个 AI 得到了相同的结果，怎么判断谁做得更好？</span><span class="en">If two AIs get the same result, how can we tell which did better?</span></button>
+        <button type="button"><span class="zh">和 AI 一起做游戏，怎么知道大家合作得更好了？</span><span class="en">How can we tell if AI helped us make a game together?</span></button>
+      </div>
+      <div class="ask-log" role="log" aria-labelledby="ask-title"></div>
+      <form data-endpoint="" data-provider="cloudflare" autocomplete="off">
+        <textarea rows="3" required maxlength="500" autocomplete="off" aria-labelledby="ask-title" aria-describedby="ask-notice"></textarea>
+        <button type="submit" disabled><span class="zh">发送</span><span class="en">Send</span></button>
+      </form>
+      <div role="status"></div>
+      <div id="ask-notice">
+        <span class="zh">对话只保留在当前页面，刷新后清空。</span>
+        <span class="en">This page keeps your conversation until you refresh or clear it.</span>
+        <span data-local hidden>
+          <span class="zh">身份和隐私问题可直接使用预写答复。其他问题由本机 Qwen3.5 结合查账选择和最近两轮对话回答。</span>
+          <span class="en">Some identity and privacy questions have prepared answers. For other questions, Qwen3.5 runs locally with your review choice and last two exchanges.</span>
+        </span>
+        <span data-cloud hidden>
+          <span class="zh">发送时，Cloudflare 在线处理你的问题、查账选择和最近两轮对话。</span>
+          <span class="en">When you send a message, Cloudflare processes your question, review choice and last two exchanges online.</span>
+        </span>
+        <span data-deepseek hidden>
+          <span class="zh">发送后，网站服务器会把你的问题、查账选择和最近两轮对话转给 DeepSeek 生成回复。</span>
+          <span class="en">When you send a message, this site forwards your question, review choice and last two exchanges to DeepSeek for a reply.</span>
+        </span>
+        <span data-public-review hidden>
+          <span class="zh">发送后，网站会把你的问题、已选的查账选项和最近最多六轮对话交给 DeepSeek 生成并复核回复。</span>
+          <span class="en">When you send a message, the site forwards your question, any review choice and up to six recent exchanges to DeepSeek to draft and review a reply.</span>
+        </span>
+        <span data-articles hidden>
+          <span class="zh">分身会检索 Dominic 的公开文章和外部研究摘要，把相关内容发给 DeepSeek。想看原文链接，可以追问「有出处吗？」</span>
+          <span class="en">The assistant searches Dominic’s public articles and summaries of external research. It sends relevant excerpts to DeepSeek. Ask for sources to see links to the originals.</span>
+        </span>
+        <span data-manual>
+          <span class="zh">分身会参考 Dominic 的公开观点，不会自动读取文章。想讨论具体段落，请贴出原文。</span>
+          <span class="en">The AI draws on Dominic’s public views. It can’t read the articles. Paste the passage you’d like to discuss.</span>
+        </span>
+        <span class="zh">请勿提交隐私信息。</span>
+        <span class="en">Please leave out personal information.</span>
+      </div>
     </section>
 
     <section id="archive" hidden>
@@ -236,8 +344,8 @@
       <h1><span class="zh">关于我</span><span class="en">About me</span></h1>
       <p class="lead zh">我常驻新加坡，研究大语言模型、多模态模型和 AI 智能体。</p>
       <p class="lead en">Based in Singapore, I work on large language models, multimodal models and AI agents.</p>
-      <p class="zh">在字节跳动，我主导了豆包早期视觉语言模型的研发，也为抖音开发过推荐算法。此前，我在美团做推荐和排序，早年还联合创办过一家科技公司。</p>
-      <p class="en">At ByteDance, I led the development of Doubao’s early vision-language models and built recommendation systems for Douyin. Before that, I worked on recommendations and ranking at Meituan and co-founded a tech startup.</p>
+      <p class="zh">我做过推荐系统和基础模型研发，也有创业经历。</p>
+      <p class="en">My background spans recommender systems, foundation models and entrepreneurship.</p>
       <h2 id="focus"><span class="zh">我在研究的问题</span><span class="en">Questions I work on</span></h2>
       <ul class="framework">
         <li><div class="zh"><strong>基础模型</strong>预训练和后训练分别教会了多模态模型什么？</div><div class="en"><strong>Foundation models</strong>What do multimodal models learn during pre-training and post-training?</div></li>
@@ -246,6 +354,7 @@
       </ul>
       <h2 id="connect"><span class="zh">交流</span><span class="en">Connect</span></h2>
       <p><span class="zh">欢迎和我交流 AI 研究、产品设计与人机协作。</span><span class="en">I welcome conversations about AI research, product design and collaboration. </span><a href="https://github.com/Domin-Focus">GitHub / Domin-Focus ↗</a></p>
+      <a href="#ask" hidden><span class="zh">和我的 AI 分身聊聊 →</span><span class="en">Chat with my AI →</span></a>
     </section>
   </main>
 
