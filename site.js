@@ -123,20 +123,77 @@ async function readAnswer(response, reply, reviewed) {
   }
 }
 
+// Keep the article's URL and scroll position. Only a direct #ask link opens on load.
 function setupDiscussion(clearReview) {
+  const links = [...document.querySelectorAll('a[href="#ask"]')];
+  const endpoints = {
+    'http://127.0.0.1:8765': 'http://127.0.0.1:8788/ask',
+    'http://127.0.0.1:8000': 'http://127.0.0.1:8787/ask',
+    'https://domin-focus.github.io': null
+  };
+  if (!Object.hasOwn(endpoints, location.origin)) return;
+  const embedded = select('#ask');
+  const mount = () => mountDiscussion(clearReview, endpoints[location.origin]);
+  let chat = embedded && mount();
+  if (embedded && !chat) return;
+  let loading;
+  async function open(link) {
+    if (!chat) {
+      // The two standalone essays share the homepage's form, including the local preview settings.
+      try {
+        loading ??= fetch('../../index.html?v=20261228', {credentials: 'omit'})
+          .then(async response => {
+            if (!response.ok) throw Error();
+            const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+            const panel = page.querySelector('aside#ask');
+            if (!panel) throw Error();
+            document.body.append(panel);
+            const result = mount();
+            if (!result) panel.remove();
+            return result;
+          });
+        chat = await loading;
+        if (!chat) throw Error();
+      } catch {
+        loading = null;
+        if (link) {
+          const original = [...link.childNodes];
+          link.textContent = text('暂时无法加载聊天，点此重试', 'Chat unavailable. Try again');
+          link.addEventListener('click', () => link.replaceChildren(...original), { once: true });
+        }
+        return;
+      }
+    }
+    chat.open(link);
+    for (const trigger of links) trigger.setAttribute('aria-expanded', 'true');
+  }
+  for (const link of links) {
+    link.hidden = false;
+    link.setAttribute('aria-expanded', 'false');
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (link.getAttribute('aria-expanded') === 'true') chat.close();
+      else open(link);
+    });
+  }
+  if (location.hash === '#ask') open();
+  addEventListener('hashchange', () => {
+    if (location.hash === '#ask') open();
+    else chat?.close();
+  });
+  return () => chat?.label();
+}
+
+function mountDiscussion(clearReview, localEndpoint) {
   const panel = select('#ask');
   const form = select('#ask form');
   if (!form) return false;
   const local = location.origin === 'http://127.0.0.1:8765';
-  const endpoint = {
-    'http://127.0.0.1:8765': 'http://127.0.0.1:8788/ask',
-    'http://127.0.0.1:8000': 'http://127.0.0.1:8787/ask',
-    'https://domin-focus.github.io': form.dataset.endpoint
-  }[location.origin];
+  const endpoint = localEndpoint ?? form.dataset.endpoint;
   const provider = local ? undefined : form.dataset.provider;
   const reviewed = provider === 'deepseek' && form.hasAttribute('data-reviewed');
   if (!endpoint || (!local && !['cloudflare', 'deepseek'].includes(provider))) return false;
-  for (const link of document.querySelectorAll('a[href="#ask"]')) link.hidden = false;
   const publicReview = reviewed && location.origin === 'https://domin-focus.github.io';
   panel.querySelector('.provider').textContent = local ? 'Qwen' : provider === 'deepseek' ? 'DeepSeek' : 'Cloudflare';
   panel.querySelector(publicReview ? '[data-public-review]' : local ? '[data-local]' : provider === 'deepseek' ? '[data-deepseek]' : '[data-cloud]').hidden = false;
@@ -145,7 +202,8 @@ function setupDiscussion(clearReview) {
 
   const field = form.querySelector('textarea');
   const send = form.querySelector('button');
-  const prompts = select('.ask-prompts');
+  const choice = panel.querySelector('[data-choice]');
+  const dismiss = panel.querySelector('.ask-close');
   const log = select('.ask-log');
   const status = select('#ask [role=status]');
   const clear = select('.ask-clear');
@@ -160,16 +218,51 @@ function setupDiscussion(clearReview) {
     }
     send.disabled = !!pending || !field.value.trim();
     field.readOnly = !!pending;
-    prompts.hidden = !!pending || !!log.childElementCount;
-    clear.hidden = !prompts.hidden && !status.textContent && !field.value && !select('#review')?.dataset.choice;
+    const decision = select('#review')?.dataset.choice;
+    choice.hidden = !!pending || !!log.childElementCount || !decision || !!field.value;
+    clear.hidden = !pending && !log.childElementCount && !status.textContent && !field.value && !decision;
   }
-  for (const button of prompts.children) {
-    button.onclick = () => {
-      field.value = button.innerText.trim();
-      field.oninput();
-      field.focus();
-    };
+  let opener;
+  function label() {
+    panel.setAttribute('aria-label', text('Dominic 的 AI', 'Dominic’s AI'));
+    dismiss.title = text('收起对话', 'Close chat');
+    dismiss.setAttribute('aria-label', dismiss.title);
+    log.setAttribute('aria-label', text('对话', 'Conversation'));
+    field.placeholder = text('问问 Dominic 的 AI…', 'Ask Dominic’s AI…');
+    field.setAttribute('aria-label', field.placeholder);
   }
+  function open(link) {
+    opener = link;
+    panel.hidden = false;
+    label();
+    update();
+    if (link && matchMedia('(hover: hover)').matches) field.focus({preventScroll:true});
+  }
+  function close() {
+    if (panel.hidden) return;
+    panel.hidden = true;
+    notice.open = false;
+    if (location.hash === '#ask') window.history.replaceState(null, '', location.pathname + location.search);
+    for (const trigger of document.querySelectorAll('a[href="#ask"]')) trigger.setAttribute('aria-expanded', 'false');
+    if (opener && !opener.closest('[hidden]')) opener.focus({preventScroll:true});
+  }
+  dismiss.onclick = close;
+  // The reader can change or reset a review while the panel stays open.
+  select('#review')?.addEventListener('click', event => {
+    if (!panel.hidden && event.target.closest('.review-options, .review-reset')) update();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !event.isComposing) close();
+  });
+  // Allow the last paragraph to scroll fully above the mobile composer.
+  new ResizeObserver(() => {
+    document.body.style.setProperty('--ask-height', panel.offsetHeight + 'px');
+  }).observe(panel);
+  choice.onclick = () => {
+    field.value = choice.innerText.trim();
+    field.oninput();
+    field.focus({preventScroll:true});
+  };
   field.oninput = () => {
     status.textContent = '';
     update();
@@ -188,7 +281,6 @@ function setupDiscussion(clearReview) {
     notice.open = false;
     field.value = status.textContent = '';
     clearReview();
-    select('#ask [data-choice]').hidden = true;
     update();
   }
   // Drop the conversation before the browser can restore a cached document.
@@ -196,7 +288,7 @@ function setupDiscussion(clearReview) {
   addEventListener('pageshow', event => { if (event.persisted) clearSession(); });
   clear.onclick = () => {
     clearSession();
-    field.focus();
+    field.focus({preventScroll:true});
   };
   form.onsubmit = async event => {
     event.preventDefault();
@@ -213,7 +305,7 @@ function setupDiscussion(clearReview) {
     notice.open = false;
     update();
     status.textContent = text('正在思考…', 'Thinking…');
-    if (!panel.hidden) prompt.scrollIntoView({ block: 'start' });
+    if (!panel.hidden) log.scrollTop = log.scrollHeight;
     try {
       const response = await fetch(endpoint, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -229,13 +321,10 @@ function setupDiscussion(clearReview) {
       // Leave room for the next question and metadata within the 16 KiB envelope.
       while (history.length && new Blob([JSON.stringify(history)]).size > 12288) history.shift();
       status.textContent = '';
-      // Keep the question in view when a long answer arrives. Don't pull a reader away from older turns.
+      // Scroll only the answer area. The reader may be halfway through the article.
       if (!panel.hidden) {
-        const space = field.closest('.ask-compose').getBoundingClientRect().top;
-        const questionTop = prompt.getBoundingClientRect().top;
-        if (questionTop < space && reply.getBoundingClientRect().top > space - 100) {
-          (prompt.offsetHeight > space / 2 ? reply : prompt).scrollIntoView({ block: 'start' });
-        }
+        const start = prompt.offsetHeight > log.clientHeight / 2 ? reply : prompt;
+        log.scrollTop = start.offsetTop;
       }
     } catch (error) {
       if (pending !== controller) return;
@@ -255,7 +344,7 @@ function setupDiscussion(clearReview) {
       }
     }
   };
-  return true;
+  return { open, close, label };
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -286,11 +375,13 @@ document.addEventListener('DOMContentLoaded', () => {
       onChange();
     };
   }
+  const review = setupReview();
+  const labelChat = setupDiscussion(review.clear);
   if (!select('#posts')) {
     if (bilingual) {
       const title = () => { document.title = select(text('h1 .zh', 'h1 .en')).textContent + ' — Dominic Lee'; };
       title();
-      bindLanguage(title);
+      bindLanguage(() => { title(); labelChat?.(); });
     }
     const update = () => { select('.back-top').hidden = scrollY < 480; };
     addEventListener('scroll', update, { passive: true });
@@ -298,8 +389,6 @@ document.addEventListener('DOMContentLoaded', () => {
     return;
   }
 
-  const review = setupReview();
-  const discussionEnabled = setupDiscussion(review.clear);
   const pages = [...select('main').children];
   const posts = [...document.querySelectorAll('#posts .post')];
   const query = select('#query');
@@ -384,8 +473,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function render() {
     const hash = location.hash.slice(1);
     const anchor = ['focus', 'connect'].includes(hash) && document.getElementById(hash);
-    let target = anchor ? 'about' : hash;
-    if (target === 'ask' && !discussionEnabled) target = 'authorization-from-silence';
+    const target = anchor ? 'about' : hash;
     const view = pages.find(page => page.id === target) || select('#writing');
     for (const page of pages) page.hidden = page !== view;
     for (const link of document.querySelectorAll('nav a')) {
@@ -399,18 +487,13 @@ document.addEventListener('DOMContentLoaded', () => {
     document.title = view.id === 'writing' ? title : name.textContent + ' — Dominic Lee';
     if (view.id === 'archive') archive();
     if (view.id === 'review') review.update();
-    if (view.id === 'ask') {
-      select('#ask [data-choice]').hidden = !select('#review')?.dataset.choice;
-      if (select('#review')?.dataset.choice) select('.ask-clear').hidden = false;
-    }
     if (view.id === 'tags') tags();
     if (view.id === 'search') {
       query.placeholder = text('搜索标题、摘要或标签', 'Search titles, summaries or tags');
       search();
       query.focus({ preventScroll: true });
     }
-    const question = select('#ask textarea');
-    if (question) question.placeholder = text('输入你的问题…', 'Ask a question…');
+    labelChat?.();
     if (anchor && !anchor.hidden) anchor.scrollIntoView();
     else if (hash !== 'main') window.scrollTo(0, 0);
   }

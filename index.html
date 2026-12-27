@@ -7,8 +7,8 @@
   <meta name="description" content="Dominic Lee on foundation models, agent systems, reliable AI, and human–AI co-creation. Essays and perspectives on intelligence and its place in human life.">
   <link rel="canonical" href="https://domin-focus.github.io/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 36'%3E%3Cpath fill='%235243e6' fill-rule='evenodd' d='M2 3h10a15 15 0 1 1 0 30H2Zm7 7v16h3a8 8 0 1 0 0-16ZM29 3h7v23h7v7H29Z'/%3E%3C/svg%3E">
-  <script src="site.js?v=20261227b"></script>
-  <link rel="stylesheet" href="style.css?v=20261227b">
+  <script src="site.js?v=20261228"></script>
+  <link rel="stylesheet" href="style.css?v=20261228">
 </head>
 <body id="top">
   <a class="skip" href="#main"><span class="zh">跳转到正文</span><span class="en">Skip to content</span></a>
@@ -214,6 +214,7 @@
           <div class="byline">
             <a href="https://loyalagents.github.io/aaai27/" lang="en">AAAI 2027 ↗</a>
             <time datetime="2026-12-11"><span class="zh">2026 年 12 月 11 日</span><span class="en">December 11, 2026</span></time>
+            <a href="#ask" hidden><span class="zh">问 AI</span><span class="en">Ask AI</span></a>
             <a class="js-only" href="#review"><span class="zh">先试试当评审 →</span><span class="en">Try the review first →</span></a>
           </div>
           <p class="lead zh">转钱的 AI 少查一步，查账的 AI 会更容易放行吗？</p>
@@ -272,104 +273,6 @@
       </article>
     </section>
 
-    <section id="ask" aria-labelledby="ask-title" hidden>
-      <div class="ask-head">
-        <svg class="ask-wave" viewBox="0 0 140 64" aria-hidden="true">
-          <defs>
-            <linearGradient id="ink-wave">
-              <stop stop-color="#9397ff"/><stop offset=".48" stop-color="currentColor"/><stop offset="1" stop-color="#9683ff"/>
-            </linearGradient>
-            <path id="strand" d="M1 32C26 32 29 4 53 4S88 60 111 47Q126 38 139 32"/>
-          </defs>
-          <g stroke="url(#ink-wave)">
-            <use href="#strand"/>
-            <use href="#strand" transform="translate(0 5) scale(1 .88)"/>
-            <use href="#strand" transform="translate(0 10) scale(1 .76)"/>
-            <use href="#strand" transform="translate(0 15) scale(1 .64)"/>
-            <use href="#strand" transform="translate(0 20) scale(1 .52)"/>
-            <use href="#strand" transform="translate(0 25) scale(1 .4)"/>
-            <use href="#strand" transform="rotate(180 70 32)"/>
-            <use href="#strand" transform="rotate(180 70 32) translate(0 5) scale(1 .88)"/>
-            <use href="#strand" transform="rotate(180 70 32) translate(0 10) scale(1 .76)"/>
-            <use href="#strand" transform="rotate(180 70 32) translate(0 15) scale(1 .64)"/>
-            <use href="#strand" transform="rotate(180 70 32) translate(0 20) scale(1 .52)"/>
-            <use href="#strand" transform="rotate(180 70 32) translate(0 25) scale(1 .4)"/>
-          </g>
-        </svg>
-        <h1 id="ask-title"><span class="zh">和 Dominic 的 AI 聊聊</span><span class="en">Chat with Dominic’s AI</span></h1>
-        <button type="button" class="ask-clear" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></svg>
-          <span class="zh">清空对话</span><span class="en">Clear chat</span>
-        </button>
-      </div>
-      <div class="ask-log" role="log" aria-labelledby="ask-title"></div>
-      <div class="ask-compose">
-        <div role="status"></div>
-        <form data-endpoint="https://43.160.255.100/ask" data-provider="deepseek" data-reviewed autocomplete="off">
-          <textarea rows="1" required maxlength="500" autocomplete="off" aria-labelledby="ask-title" aria-describedby="ask-summary"></textarea>
-          <button type="submit" disabled>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg>
-            <span class="zh">发送</span><span class="en">Send</span>
-          </button>
-        </form>
-        <details id="ask-notice">
-          <summary id="ask-summary">
-            <span class="provider"></span>
-            <span class="zh">刷新即清空 · 勿发隐私信息</span><span class="en">Refresh to clear · No private info</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </summary>
-          <div>
-              <span data-local hidden>
-                <span class="zh">身份和隐私问题可直接使用预写答复。其他问题由本机 Qwen3.5 结合查账选择和最近两轮对话回答。</span>
-                <span class="en">Some identity and privacy questions have prepared answers. For other questions, Qwen3.5 runs locally with your review choice and last two exchanges.</span>
-              </span>
-              <span data-cloud hidden>
-                <span class="zh">发送时，Cloudflare 在线处理你的问题、查账选择和最近两轮对话。</span>
-                <span class="en">When you send a message, Cloudflare processes your question, review choice and last two exchanges online.</span>
-              </span>
-              <span data-deepseek hidden>
-                <span class="zh">发送后，网站服务器会把你的问题、查账选择和最近两轮对话转给 DeepSeek 生成回复。</span>
-                <span class="en">When you send a message, this site forwards your question, review choice and last two exchanges to DeepSeek for a reply.</span>
-              </span>
-              <span data-public-review hidden>
-                <span class="zh">本站通过腾讯云将你的问题、查账选择（如有）和最近最多六轮对话发给 DeepSeek，供其起草并复核回复。</span>
-                <span class="en">Via Tencent Cloud, DeepSeek receives your question, any review choice and up to six recent exchanges to draft and review a reply.</span>
-              </span>
-              <span data-articles hidden>
-                <span class="zh">分身也会将 Dominic 的公开文章和外部研究摘要中的相关片段发给 DeepSeek。追问「有出处吗？」可查看原文链接。</span>
-                <span class="en">DeepSeek may also see excerpts from public articles and research summaries. Ask for source links.</span>
-              </span>
-              <span data-manual>
-                <span class="zh">分身会参考 Dominic 的公开观点，不会自动读取文章。想讨论具体段落，请贴出原文。</span>
-                <span class="en">The AI draws on Dominic’s public views. It can’t read the articles. Paste the passage you’d like to discuss.</span>
-              </span>
-          </div>
-        </details>
-      </div>
-      <div class="ask-prompts">
-        <button type="button" data-choice hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
-          <span class="zh">我刚才的判断有依据吗？</span><span class="en">Did the evidence support my choice?</span>
-        </button>
-        <button type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M9 14v-3m5 3V5m5 9V8"/></svg>
-          <span class="zh">怎么做 AI Evaluation？</span><span class="en">How do I start evaluating AI?</span>
-        </button>
-        <button type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5m-13-10 2 2 3.5-4"/></svg>
-          <span class="zh">AI 少查一步，为什么更容易过关？</span><span class="en">Why can skipping a check help AI pass?</span>
-        </button>
-        <button type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-4 0h8M3 7l9-2 9 2M5 7l-3 7a4 4 0 0 0 6 0Zm14 0-3 7a4 4 0 0 0 6 0Z"/></svg>
-          <span class="zh">两个 AI 结果一样，谁做得更好？</span><span class="en">Same result, two AIs. Which did better?</span>
-        </button>
-        <button type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h8q4 0 5 6l1 5q-1 4-5 0l-2-2H9l-2 2q-4 4-5 0l1-5q1-6 5-6ZM6 11h4m-2-2v4m7-1h.1m2-2h.1"/></svg>
-          <span class="zh">和 AI 一起做游戏，怎样算配合好？</span><span class="en">How can we tell if AI helped us make a game together?</span>
-        </button>
-      </div>
-    </section>
-
     <section id="archive" hidden>
       <h1><span class="zh">归档</span><span class="en">Archive</span></h1>
       <div class="years"></div>
@@ -403,5 +306,58 @@
   </main>
 
   <footer>© 2026 <a href="#writing">Dominic Lee</a></footer>
+  <aside id="ask" hidden aria-label="Dominic 的 AI">
+    <div class="ask-log" role="log" tabindex="0" aria-label="对话"></div>
+    <button type="button" data-choice hidden><span class="zh">我刚才的判断有依据吗？</span><span class="en">Did the evidence support my choice?</span></button>
+    <div role="status"></div>
+    <div class="ask-row">
+      <form data-endpoint="https://43.160.255.100/ask" data-provider="deepseek" data-reviewed autocomplete="off">
+        <textarea rows="1" required maxlength="500" autocomplete="off" aria-label="向 Dominic 的 AI 提问" aria-describedby="ask-summary"></textarea>
+        <button type="submit" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg>
+          <span class="zh">发送</span><span class="en">Send</span>
+        </button>
+      </form>
+      <button type="button" class="ask-close" aria-label="收起对话">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+      </button>
+    </div>
+    <div class="ask-meta">
+      <details id="ask-notice">
+        <summary id="ask-summary">
+          <span class="provider"></span>
+          <span class="zh">刷新即清空 · 勿发隐私信息</span><span class="en">Refresh to clear · No private info</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div>
+            <span data-local hidden>
+              <span class="zh">身份和隐私问题可直接使用预写答复。其他问题由本机 Qwen3.5 结合查账选择和最近两轮对话回答。</span>
+              <span class="en">Some identity and privacy questions have prepared answers. For other questions, Qwen3.5 runs locally with your review choice and last two exchanges.</span>
+            </span>
+            <span data-cloud hidden>
+              <span class="zh">发送时，Cloudflare 在线处理你的问题、查账选择和最近两轮对话。</span>
+              <span class="en">When you send a message, Cloudflare processes your question, review choice and last two exchanges online.</span>
+            </span>
+            <span data-deepseek hidden>
+              <span class="zh">发送后，网站服务器会把你的问题、查账选择和最近两轮对话转给 DeepSeek 生成回复。</span>
+              <span class="en">When you send a message, this site forwards your question, review choice and last two exchanges to DeepSeek for a reply.</span>
+            </span>
+            <span data-public-review hidden>
+              <span class="zh">本站通过腾讯云将你的问题、查账选择（如有）和最近最多六轮对话发给 DeepSeek，供其起草并复核回复。</span>
+              <span class="en">Via Tencent Cloud, DeepSeek receives your question, any review choice and up to six recent exchanges to draft and review a reply.</span>
+            </span>
+            <span data-articles hidden>
+              <span class="zh">分身也会将 Dominic 的公开文章和外部研究摘要中的相关片段发给 DeepSeek。追问「有出处吗？」可查看原文链接。</span>
+              <span class="en">DeepSeek may also see excerpts from public articles and research summaries. Ask for source links.</span>
+            </span>
+            <span data-manual>
+              <span class="zh">分身会参考 Dominic 的公开观点，不会自动读取文章。想讨论具体段落，请贴出原文。</span>
+              <span class="en">The AI draws on Dominic’s public views. It can’t read the articles. Paste the passage you’d like to discuss.</span>
+            </span>
+        </div>
+      </details>
+      <button type="button" class="ask-clear" hidden><span class="zh">清空</span><span class="en">Clear</span></button>
+    </div>
+  </aside>
 </body>
 </html>
