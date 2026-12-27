@@ -4,6 +4,7 @@ root.classList.add('js');
 
 const text = (zh, en) => root.lang === 'en' ? en : zh;
 const select = selector => document.querySelector(selector);
+const phoneChat = matchMedia('(max-width: 700px), (max-width: 1000px) and (max-height: 500px) and (pointer: coarse)');
 
 function setupReview() {
   const review = select('#review');
@@ -195,7 +196,8 @@ function setupSources(panel, log, open) {
     }
     const current = pathname === '/' ? select(essay + ':not([hidden]) article') : select('main#article article');
     loading?.abort();
-    if (pathname === location.pathname && current) {
+    if (phoneChat.matches) panel.querySelector('textarea').blur();
+    if (!phoneChat.matches && pathname === location.pathname && current) {
       leave();
       reveal(current, hash, answer);
       return;
@@ -209,7 +211,7 @@ function setupSources(panel, log, open) {
     const nav = document.createElement('div');
     nav.className = 'source-nav';
     const back = document.createElement('button');
-    back.textContent = text('← 返回', '← Back');
+    back.textContent = phoneChat.matches ? text('← 返回对话', '← Back to chat') : text('← 返回', '← Back');
     back.onclick = () => history.state?.sourceReader ? history.back() : leave();
     const ask = document.createElement('button');
     ask.textContent = text('问 AI', 'Ask AI');
@@ -286,10 +288,11 @@ function setupSplit(panel, log) {
 
   function measure() {
     if (panel.hidden) return;
-    const visible = viewport && viewport.scale === 1 ? viewport : null;
+    const visible = viewport && Math.abs(viewport.scale - 1) < .01 ? viewport : null;
     const height = Math.round(visible?.height ?? innerHeight);
     const lift = Math.max(0, root.clientHeight - height - (visible?.offsetTop ?? 0));
     root.style.setProperty('--ask-view', height + 'px');
+    root.style.setProperty('--ask-top', (visible?.offsetTop ?? 0) + 'px');
     root.style.setProperty('--ask-lift', lift + 'px');
     panel.classList.toggle('short', height < 410);
   }
@@ -369,7 +372,7 @@ function setupSplit(panel, log) {
   return { restore, label, minimize };
 }
 
-// Keep the article's URL and scroll position. Only a direct #ask link opens on load.
+// Phones host the conversation on the homepage so leaving it needs no storage or reload.
 function setupDiscussion(clearReview) {
   const links = [...document.querySelectorAll('a[href="#ask"]')];
   const endpoints = {
@@ -384,10 +387,16 @@ function setupDiscussion(clearReview) {
   if (embedded && !chat) return;
   let loading;
   async function open(link) {
+    if (phoneChat.matches && !embedded && !chat) {
+      const url = text('/#ask', '/?lang=en#ask');
+      if (link) location.assign(url);
+      else location.replace(url);
+      return;
+    }
     if (!chat) {
       // The two standalone essays share the homepage's form, including the local preview settings.
       try {
-        loading ??= fetch('../../index.html?v=20261228b', {credentials: 'omit'})
+        loading ??= fetch('../../index.html?v=20261228c', {credentials: 'omit'})
           .then(async response => {
             if (!response.ok) throw Error();
             const page = new DOMParser().parseFromString(await response.text(), 'text/html');
@@ -426,7 +435,7 @@ function setupDiscussion(clearReview) {
   if (location.hash === '#ask') open();
   addEventListener('hashchange', () => {
     if (location.hash === '#ask') open();
-    else if (!select('#ask .ask-log:not(:empty)') && !select('#ask textarea')?.value) chat?.close();
+    else if (phoneChat.matches || (!select('#ask .ask-log:not(:empty)') && !select('#ask textarea')?.value)) chat?.close();
   });
   return () => chat?.label();
 }
@@ -450,6 +459,7 @@ function mountDiscussion(clearReview, localEndpoint) {
   const send = form.querySelector('button');
   const choice = panel.querySelector('[data-choice]');
   const dismiss = panel.querySelector('.ask-close');
+  const home = panel.querySelector('.ask-home');
   const log = select('.ask-log');
   const status = select('#ask [role=status]');
   const clear = select('.ask-clear');
@@ -471,6 +481,17 @@ function mountDiscussion(clearReview, localEndpoint) {
     clear.hidden = !pending && !log.childElementCount && !status.textContent && !field.value && !decision;
   }
   let opener;
+  function layout() {
+    panel.classList.toggle('phone', phoneChat.matches);
+    if (panel.hidden || !phoneChat.matches || select('.source-reader')) return;
+    if (panel.classList.contains('folded')) split.restore();
+    if (select('#posts') && !window.history.state?.phoneChat) {
+      // Back leads to writing, even for a direct #ask link or a conversation started in a review.
+      window.history.replaceState(null, '', location.pathname + location.search);
+      window.history.pushState({ phoneChat: true }, '', '#ask');
+    }
+  }
+  phoneChat.addEventListener('change', layout);
   function label() {
     panel.setAttribute('aria-label', text('Dominic 的 AI', 'Dominic’s AI'));
     dismiss.title = text('关闭对话', 'Close chat');
@@ -483,13 +504,16 @@ function mountDiscussion(clearReview, localEndpoint) {
   function open(link) {
     opener = link;
     panel.hidden = false;
+    layout();
     split.restore();
     label();
     update();
-    if (link && matchMedia('(hover: hover)').matches) field.focus({preventScroll:true});
+    if (phoneChat.matches) home.focus({preventScroll:true});
+    else if (link && matchMedia('(hover: hover)').matches) field.focus({preventScroll:true});
   }
   function close() {
     if (panel.hidden) return;
+    field.blur();
     panel.hidden = true;
     notice.open = false;
     if (location.hash === '#ask' && !select('.source-reader')) window.history.replaceState(null, '', location.pathname + location.search);
@@ -497,6 +521,16 @@ function mountDiscussion(clearReview, localEndpoint) {
     const returnTo = select('.source-chat') || opener;
     if (returnTo?.getClientRects().length) returnTo.focus({preventScroll:true});
   }
+  function goHome() {
+    field.blur();
+    if (!select('#posts')) return location.replace(text('/', '/?lang=en'));
+    if (window.history.state?.phoneChat) window.history.back();
+    else {
+      close();
+      location.hash = 'writing';
+    }
+  }
+  home.onclick = goHome;
   dismiss.onclick = close;
   // The reader can change or reset a review while the panel stays open.
   select('#review')?.addEventListener('click', event => {
@@ -504,6 +538,11 @@ function mountDiscussion(clearReview, localEndpoint) {
   });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || event.isComposing || panel.hidden) return;
+    if (phoneChat.matches) {
+      if (select('.source-reader')) window.history.back();
+      else goHome();
+      return;
+    }
     if (log.childElementCount && !panel.classList.contains('folded')) split.minimize();
     else close();
   });
@@ -576,7 +615,7 @@ function mountDiscussion(clearReview, localEndpoint) {
       // Scroll only the answer area. The reader may be halfway through the article.
       if (!panel.hidden) {
         const start = prompt.offsetHeight > log.clientHeight / 2 ? reply : prompt;
-        log.scrollTop = start.offsetTop;
+        log.scrollTop = start.offsetTop - log.firstElementChild.offsetTop;
       }
     } catch (error) {
       if (pending !== controller) return;
@@ -600,6 +639,7 @@ function mountDiscussion(clearReview, localEndpoint) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  if (bilingual && new URLSearchParams(location.search).get('lang') === 'en') root.lang = 'en';
   // Keep clean URLs on GitHub Pages and allow opening the folder offline.
   if (location.protocol === 'file:') {
     for (const a of document.links) {
