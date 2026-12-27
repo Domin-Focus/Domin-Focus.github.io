@@ -138,6 +138,7 @@ function setupDiscussion(clearReview) {
   if (!endpoint || (!local && !['cloudflare', 'deepseek'].includes(provider))) return false;
   for (const link of document.querySelectorAll('a[href="#ask"]')) link.hidden = false;
   const publicReview = reviewed && location.origin === 'https://domin-focus.github.io';
+  panel.querySelector('.provider').textContent = local ? 'Qwen' : provider === 'deepseek' ? 'DeepSeek' : 'Cloudflare';
   panel.querySelector(publicReview ? '[data-public-review]' : local ? '[data-local]' : provider === 'deepseek' ? '[data-deepseek]' : '[data-cloud]').hidden = false;
   panel.querySelector('[data-articles]').hidden = !reviewed;
   panel.querySelector('[data-manual]').hidden = reviewed;
@@ -148,10 +149,15 @@ function setupDiscussion(clearReview) {
   const log = select('.ask-log');
   const status = select('#ask [role=status]');
   const clear = select('.ask-clear');
+  const notice = select('#ask-notice');
   let history = [];
   let pending;
 
   function update() {
+    if (!CSS.supports('field-sizing', 'content')) {
+      field.style.height = 'auto';
+      field.style.height = field.scrollHeight + 'px';
+    }
     send.disabled = !!pending || !field.value.trim();
     field.readOnly = !!pending;
     prompts.hidden = !!pending || !!log.childElementCount;
@@ -159,7 +165,7 @@ function setupDiscussion(clearReview) {
   }
   for (const button of prompts.children) {
     button.onclick = () => {
-      field.value = button.innerText;
+      field.value = button.innerText.trim();
       field.oninput();
       field.focus();
     };
@@ -179,6 +185,7 @@ function setupDiscussion(clearReview) {
     pending = null;
     history = [];
     log.replaceChildren();
+    notice.open = false;
     field.value = status.textContent = '';
     clearReview();
     select('#ask [data-choice]').hidden = true;
@@ -198,14 +205,15 @@ function setupDiscussion(clearReview) {
     const controller = new AbortController();
     pending = controller;
     const timer = setTimeout(() => controller.abort(), reviewed ? 85000 : 45000);
-    update();
     const prompt = document.createElement('strong');
     const reply = document.createElement('div');
     prompt.textContent = question;
     log.append(prompt, reply);
     field.value = '';
+    notice.open = false;
+    update();
     status.textContent = text('正在思考…', 'Thinking…');
-    if (!panel.hidden) field.scrollIntoView({ block: 'nearest' });
+    if (!panel.hidden) prompt.scrollIntoView({ block: 'start' });
     try {
       const response = await fetch(endpoint, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -221,7 +229,14 @@ function setupDiscussion(clearReview) {
       // Leave room for the next question and metadata within the 16 KiB envelope.
       while (history.length && new Blob([JSON.stringify(history)]).size > 12288) history.shift();
       status.textContent = '';
-      if (!panel.hidden) field.scrollIntoView({ block: 'nearest' });
+      // Keep the question in view when a long answer arrives. Don't pull a reader away from older turns.
+      if (!panel.hidden) {
+        const space = field.closest('.ask-compose').getBoundingClientRect().top;
+        const questionTop = prompt.getBoundingClientRect().top;
+        if (questionTop < space && reply.getBoundingClientRect().top > space - 100) {
+          (prompt.offsetHeight > space / 2 ? reply : prompt).scrollIntoView({ block: 'start' });
+        }
+      }
     } catch (error) {
       if (pending !== controller) return;
       prompt.remove();
@@ -395,7 +410,7 @@ document.addEventListener('DOMContentLoaded', () => {
       query.focus({ preventScroll: true });
     }
     const question = select('#ask textarea');
-    if (question) question.placeholder = text('你想追问什么？', 'What would you like to ask?');
+    if (question) question.placeholder = text('输入你的问题…', 'Ask a question…');
     if (anchor && !anchor.hidden) anchor.scrollIntoView();
     else if (hash !== 'main') window.scrollTo(0, 0);
   }
