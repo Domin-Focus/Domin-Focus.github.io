@@ -65,10 +65,6 @@ const articleTitles = new Map([
     { zh: '看原文 · 沉默等于授权吗？', en: 'Read · Authorization from Silence' }],
   ['https://domin-focus.github.io/writing/who-stopped-the-refund/',
     { zh: '看原文 · 这笔退款，是谁拦下来的？', en: 'Read · Who Stopped the Refund?' }],
-  ['https://domin-focus.github.io/writing/economics-of-agency/#tokens',
-    { zh: '看原文 · 掌舵与领航的分工', en: 'Read · Pilot and navigator' }],
-  ['https://domin-focus.github.io/writing/economics-of-agency/#validation',
-    { zh: '看原文 · 如何评估人机共创', en: 'Read · Testing human–AI co-creation' }],
   ['https://www.anthropic.com/research/demystifying-evals-for-ai-agents',
     { zh: 'Anthropic · 智能体评测', en: 'Anthropic · Evaluating AI agents' }],
   ['https://hamel.dev/blog/posts/llm-judge/',
@@ -102,7 +98,12 @@ function articleLink(line) {
 
 async function readAnswer(response, reply, reviewed) {
   if (!response.headers.get('content-type')?.includes('application/x-ndjson')) {
-    const { answer } = await response.json();
+    let { answer } = await response.json();
+    // Older services append one source URL per line. Omit the unpublished article.
+    if (reviewed && typeof answer === 'string') {
+      answer = answer.split(/\r?\n/).filter(line =>
+        !line.trim().startsWith('https://domin-focus.github.io/writing/economics-of-agency/')).join('\n').trim();
+    }
     if (typeof answer !== 'string' || !answer.trim()) throw new Error();
     if (reviewed) reply.append(...answer.split(/(\r?\n)/).map(articleLink));
     else reply.textContent = answer;
@@ -156,10 +157,7 @@ function setupSources(panel, log, open) {
     select('.quoted-passage')?.classList.remove('quoted-passage');
     const guide = article.querySelector('details.original');
     if (guide && answer) guide.open = true;
-    // Older references point to sections of the English essay.
-    const translated = {'#tokens': '#roles', '#validation': '#experiment'};
-    const target = text(translated[hash] || hash, hash);
-    const section = target && target !== essay ? article.querySelector(target) : article;
+    const section = hash && hash !== essay ? article.querySelector(hash) : article;
     const passage = quotedPassage(section, answer);
     passage?.classList.add('quoted-passage');
     (passage || (guide?.open && answer ? guide : section) || article).scrollIntoView({ block: 'start' });
@@ -187,7 +185,7 @@ function setupSources(panel, log, open) {
     const { pathname, hash } = link;
     if (pathname === '/' ? hash !== essay : ![
       '/writing/how-to-evaluate-ai/', '/writing/who-stopped-the-refund/',
-      '/writing/authorization-from-silence/', '/writing/economics-of-agency/'
+      '/writing/authorization-from-silence/'
     ].includes(pathname)) return;
     event.preventDefault();
     read(link);
@@ -406,7 +404,7 @@ function setupDiscussion(clearReview) {
     if (!chat) {
       // Standalone essays share the homepage's form, including the local preview settings.
       try {
-        loading ??= fetch('../../index.html?v=20261228d', {credentials: 'omit'})
+        loading ??= fetch('../../index.html?v=20261228e', {credentials: 'omit'})
           .then(async response => {
             if (!response.ok) throw Error();
             const page = new DOMParser().parseFromString(await response.text(), 'text/html');
@@ -650,8 +648,7 @@ function mountDiscussion(clearReview, localEndpoint) {
 
 document.addEventListener('DOMContentLoaded', () => {
   const languageButton = select('button.language');
-  const englishAnchor = document.getElementById(location.hash.slice(1))?.closest('div.en');
-  if (languageButton && (englishAnchor || new URLSearchParams(location.search).get('lang') === 'en')) root.lang = 'en';
+  if (languageButton && new URLSearchParams(location.search).get('lang') === 'en') root.lang = 'en';
   // Keep clean URLs on GitHub Pages and allow opening the folder offline.
   if (location.protocol === 'file:') {
     for (const a of document.links) {
