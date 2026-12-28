@@ -1,5 +1,4 @@
 const root = document.documentElement;
-const bilingual = root.lang === 'zh-CN';
 root.classList.add('js');
 
 const text = (zh, en) => root.lang === 'en' ? en : zh;
@@ -155,10 +154,15 @@ function setupSources(panel, log, open) {
   }
   function reveal(article, hash, answer) {
     select('.quoted-passage')?.classList.remove('quoted-passage');
-    const section = hash && hash !== essay ? article.querySelector(hash) : article;
+    const guide = article.querySelector('details.original');
+    if (guide && answer) guide.open = true;
+    // Older references point to sections of the English essay.
+    const translated = {'#tokens': '#roles', '#validation': '#experiment'};
+    const target = text(translated[hash] || hash, hash);
+    const section = target && target !== essay ? article.querySelector(target) : article;
     const passage = quotedPassage(section, answer);
     passage?.classList.add('quoted-passage');
-    (passage || section || article).scrollIntoView({ block: 'start' });
+    (passage || (guide?.open && answer ? guide : section) || article).scrollIntoView({ block: 'start' });
   }
   function cite(reply, answer) {
     if (reply.querySelector('a')) return;
@@ -181,7 +185,10 @@ function setupSources(panel, log, open) {
     const post = link.closest('main .post h2, main .years') && link.origin === location.origin;
     if (!citation && !post) return;
     const { pathname, hash } = link;
-    if (pathname === '/' ? hash !== essay : !['/writing/economics-of-agency/', '/writing/who-stopped-the-refund/'].includes(pathname)) return;
+    if (pathname === '/' ? hash !== essay : ![
+      '/writing/how-to-evaluate-ai/', '/writing/who-stopped-the-refund/',
+      '/writing/authorization-from-silence/', '/writing/economics-of-agency/'
+    ].includes(pathname)) return;
     event.preventDefault();
     read(link);
   });
@@ -205,7 +212,7 @@ function setupSources(panel, log, open) {
     // Request only the public page. The conversation never leaves the current document.
     const controller = new AbortController();
     loading = controller;
-    const source = new URL(pathname + hash, location.origin);
+    const source = new URL(pathname + link.search + hash, location.origin);
     const view = document.createElement('section');
     view.className = 'source-reader';
     const nav = document.createElement('div');
@@ -244,10 +251,13 @@ function setupSources(panel, log, open) {
       if (controller.signal.aborted) return;
       const article = page.querySelector(pathname === '/' ? essay + ' article' : 'main#article article');
       if (!article) throw Error();
-      content.className = article.closest('.guide') ? 'guide' : 'prose';
-      if (content.className === 'guide') {
+      content.className = 'prose';
+      const guide = article.querySelector('details.original');
+      if (guide) {
+        guide.open = root.lang === 'en';
         const sheet = document.createElement('link');
         sheet.rel = 'stylesheet';
+        sheet.media = 'screen';
         sheet.href = pathname + 'guide.css';
         await new Promise(resolve => {
           sheet.onload = sheet.onerror = resolve;
@@ -394,9 +404,9 @@ function setupDiscussion(clearReview) {
       return;
     }
     if (!chat) {
-      // The two standalone essays share the homepage's form, including the local preview settings.
+      // Standalone essays share the homepage's form, including the local preview settings.
       try {
-        loading ??= fetch('../../index.html?v=20261228c', {credentials: 'omit'})
+        loading ??= fetch('../../index.html?v=20261228d', {credentials: 'omit'})
           .then(async response => {
             if (!response.ok) throw Error();
             const page = new DOMParser().parseFromString(await response.text(), 'text/html');
@@ -639,7 +649,9 @@ function mountDiscussion(clearReview, localEndpoint) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  if (bilingual && new URLSearchParams(location.search).get('lang') === 'en') root.lang = 'en';
+  const languageButton = select('button.language');
+  const englishAnchor = document.getElementById(location.hash.slice(1))?.closest('div.en');
+  if (languageButton && (englishAnchor || new URLSearchParams(location.search).get('lang') === 'en')) root.lang = 'en';
   // Keep clean URLs on GitHub Pages and allow opening the folder offline.
   if (location.protocol === 'file:') {
     for (const a of document.links) {
@@ -657,11 +669,16 @@ document.addEventListener('DOMContentLoaded', () => {
     labelTheme();
   };
   function bindLanguage(onChange) {
-    const button = select('.language');
+    const button = languageButton;
     const label = () => { button.title = text('Switch to English', '切换至中文'); };
     label();
     button.onclick = () => {
       root.lang = text('en', 'zh-CN');
+      const url = new URL(location.href);
+      if (root.lang === 'en') url.searchParams.set('lang', 'en');
+      else url.searchParams.delete('lang');
+      if (document.getElementById(url.hash.slice(1))?.closest('article .zh, article .en')) url.hash = '';
+      history.replaceState(history.state, '', url);
       label();
       labelTheme();
       onChange();
@@ -670,10 +687,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const review = setupReview();
   const labelChat = setupDiscussion(review.clear);
   if (!select('#posts')) {
-    if (bilingual) {
-      const title = () => { document.title = select(text('h1 .zh', 'h1 .en')).textContent + ' — Dominic Lee'; };
-      title();
-      bindLanguage(() => { title(); labelChat?.(); });
+    if (languageButton) {
+      const setArticleLanguage = () => {
+        const guide = select('main details.original');
+        if (guide) guide.open = root.lang === 'en' || location.hash === '#illustrated';
+        const heading = select(text('main .long-read h1', 'main .en h1, main h1.en'));
+        document.title = heading.textContent + ' — Dominic Lee';
+        for (const a of document.querySelectorAll('a[href^="../../"]')) {
+          a.search = text('', '?lang=en');
+        }
+      };
+      setArticleLanguage();
+      bindLanguage(() => { setArticleLanguage(); labelChat?.(); window.scrollTo(0, 0); });
     }
     const update = () => { select('.back-top').hidden = scrollY < 480; };
     addEventListener('scroll', update, { passive: true });
@@ -763,6 +788,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function render() {
+    for (const a of document.querySelectorAll('[data-en-href]')) {
+      a.dataset.zhHref ??= a.getAttribute('href');
+      a.href = text(a.dataset.zhHref, a.dataset.enHref);
+    }
     const hash = location.hash.slice(1);
     const anchor = ['focus', 'connect'].includes(hash) && document.getElementById(hash);
     const target = anchor ? 'about' : hash;

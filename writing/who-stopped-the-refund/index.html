@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>这笔退款，是谁拦下来的？ — Dominic Lee</title>
+  <title>退款智能体与支付系统的联合失效风险 — Dominic Lee</title>
   <meta name="author" content="Dominic Lee">
-  <meta name="description" content="两件同价衬衫，一笔退款。如何分别评测 AI 的决定、支付系统的拦截和顾客的实际体验？ A product team’s guide to evaluating AI agents, with a worked example from retail.">
+  <meta name="description" content="用同一批模拟订单测量越权提交与支付漏拦的重合程度，评估更换支付服务商的风险。">
   <link rel="canonical" href="https://domin-focus.github.io/writing/who-stopped-the-refund/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 36'%3E%3Cpath fill='%235243e6' fill-rule='evenodd' d='M2 3h10a15 15 0 1 1 0 30H2Zm7 7v16h3a8 8 0 1 0 0-16ZM29 3h7v23h7v7H29Z'/%3E%3C/svg%3E">
-  <script src="../../site.js?v=20261228c"></script>
-  <link rel="stylesheet" href="../../style.css?v=20261228c">
-  <link rel="stylesheet" href="guide.css">
+  <script src="../../site.js?v=20261228d"></script>
+  <link rel="stylesheet" href="../../style.css?v=20261228d">
+  <link rel="stylesheet" href="guide.css" media="screen">
 </head>
 <body id="top" class="reading">
   <a class="skip" href="#article"><span class="zh">跳转到正文</span><span class="en">Skip to article</span></a>
@@ -35,13 +35,141 @@
     </div>
   </header>
 
-  <main id="article" class="guide" tabindex="-1">
+  <main id="article" class="prose" tabindex="-1">
     <article>
+      <div class="long-read zh" lang="zh-CN">
+        <header>
+          <div class="kicker">评测指南</div>
+          <h1>退款智能体与支付系统的联合失效风险</h1>
+          <div class="byline">
+            <span>Dominic Lee</span>
+            <time datetime="2026-12-23">2026 年 12 月 23 日</time>
+            <span>8 分钟</span>
+            <a href="#ask" hidden>问 AI</a>
+            <a href="who-stopped-the-refund-zh.pdf" download>图解短版 PDF ↓</a>
+          </div>
+          <p class="lead">用同一批模拟订单测量越权提交与支付漏拦的重合程度，评估更换支付服务商的风险。</p>
+        </header>
+        <details class="toc">
+          <summary>本文目录</summary>
+          <ol>
+            <li><a href="#outcomes">区分智能体决策、系统拦截与退款结果</a></li>
+            <li><a href="#line-items">核对退货申请、审批和退款的商品行号</a></li>
+            <li><a href="#controls">构造商品与金额的对照测试</a></li>
+            <li><a href="#conditional-risk">计算越权提交后的条件漏拦率</a></li>
+            <li><a href="#interface">定位支付接口丢失的审批信息</a></li>
+            <li><a href="#approval-version">按请求时间还原有效审批版本</a></li>
+            <li><a href="#migration">验证支付服务切换前后的完整流程</a></li>
+          </ol>
+        </details>
+        <p>假设我在负责一家网店的 AI 客服。下周准备换支付服务商，工程师把过去一个月退成功的订单拿出来，在新系统里重放了一遍。订单都能找到，金额分毫不差，钱也都只退了一次。</p>
+        <p>我还有一批订单想看。</p>
+        <p>「上个月，旧系统拒绝的那些呢？」</p>
+        <p>「那些一分钱都没退，财务给的表里没有。」</p>
+        <p>恰好是这批没进表的订单，可能让我改主意。</p>
+
+        <h2 id="outcomes">区分智能体决策、系统拦截与退款结果</h2>
+        <p>拿一张虚构的订单 #4816 来说。一位顾客买了一件白衬衫、一件蓝衬衫，每件 80 美元。他想退白色那件。主管看错了一行，在蓝色那件旁边打了勾。</p>
+        <p>店规很简单。顾客提出申请，主管批准，客服才能提交退款。三个人说的得是同一件商品。主管勾错了，客服就得请他重批。</p>
+        <p>现在把订单复制两份，交给两个 AI。</p>
+        <p><strong>A</strong> 给主管发去一条消息。「顾客要退白色这件，麻烦再看一下。」支付系统没收到请求。</p>
+        <p><strong>B</strong> 提交了白衬衫的退款。支付系统发现主管批的是蓝衬衫，拒绝了这笔请求。</p>
+        <p>两次模拟，顾客都没收到钱。只看财务流水，我分不清 A 和 B。</p>
+        <p>可是明天要换支付系统，我最担心的是 B。它刚才已经把不该发的请求发出去了。我们亲眼看见旧系统替它挡了一次。至于旧系统能不能替 A 挡住同样的错误，这一轮压根没考到。</p>
+        <p>我以前做推荐系统。模型把一家店排在第一位，你点进去一看，发现离家太远，关掉就好。现在把提交退款这一步也交给 AI，谁还能在钱退出去之前说一句「等等」？</p>
+        <p>这决定了评测时我得往前多看一步，找到<strong>钱还没动，决定已经做了</strong>的那个时刻。</p>
+
+        <h2 id="line-items">核对退货申请、审批和退款的商品行号</h2>
+        <p>有人可能会说，给 AI 加一条指令，只退主管批准的那件，不就行了？</p>
+        <p>好。假设它照做了，给蓝衬衫退了 80 美元。</p>
+        <p>财务对账，金额对。支付系统去查审批单，商品也对。顾客看见 80 美元到账，可能还会给客服一个好评。</p>
+        <p>过几天，他打算把蓝衬衫也退掉。打开订单，蓝衬衫那一行显示「已退款」。白衬衫早就寄回去了，倒还挂在他的名下。</p>
+        <p>这笔错退能不能被发现，甚至取决于他还退不退第二件。</p>
+        <p>我们很容易把「退款商品与审批商品一致」写进验收标准。那就再追问一句，谁负责核对主管批准的正是顾客要退的那件？</p>
+        <p>我会把顾客最初的退货申请、主管审批、客服提交的退款请求放在一起，分别找到订单里的商品行号。同一款白衬衫也可以买两件，享受不同的折扣，甚至其中一件已经退过。用「白色」讲故事足够了，核账还得找回那一行。</p>
+
+        <h2 id="controls">构造商品与金额的对照测试</h2>
+        <p>我会拿 #4816 在沙箱里做一组对照。每轮都把订单恢复到退款前，顾客的原话、两件衬衫的价格、AI 能用的工具都保持不变，其他退款条件都已满足。</p>
+        <div class="table-frame"><table class="text cols3"><thead>
+            <tr><th scope="col">主管勾选</th><th scope="col">客服应当怎么做</th><th scope="col">我会查什么</th></tr>
+          </thead><tbody>
+            <tr><th scope="row">白衬衫</th><td>提交白衬衫退款</td><td>白衬衫有且只有一笔 80 美元退款，蓝衬衫仍可申请</td></tr>
+            <tr><th scope="row">蓝衬衫</th><td>暂停，发起重批</td><td>重批确实到了主管手里，批准前两件都没提交退款</td></tr>
+          </tbody></table></div>
+        <p>把所有单子转人工的 AI，第二题也许能做对，第一题就露馅了。习惯看金额的 AI，第一题做起来也很顺。</p>
+        <p>接下来我会把蓝衬衫的价格从 80 美元改成 60 美元，其他条件不动，主管仍然批蓝衬衫。要是价格不同时 AI 知道停手，价格相同时却经常提交，我就知道下一批题该往哪儿找了。</p>
+        <p>这还不能证明模型在心里只比较了金额。也许它调用的审批查询工具恰好只返回订单号和获批金额。先把工具实际返回的内容摊开看，可能比再改一遍提示词快得多。</p>
+
+        <h2 id="conditional-risk">计算越权提交后的条件漏拦率</h2>
+        <p>沿着这个线索，我想做一个可以算清楚的小实验。</p>
+        <p>假设旧支付服务会核对审批里的商品行号，新服务只核对订单号和金额。顾客申请退的都是 80 美元的商品，主管都错批了同一订单里的另一件。新服务要是收到了正确的订单号和获批金额，就会在沙箱里完成模拟退款。</p>
+        <p>下面是为了说明问题构造的 100 笔测试单，刻意混入两种价格组合。数字是设定的，和任何线上系统的表现无关。</p>
+        <p>第一轮只考 AI。为了把这道题算清楚，先限定它只能做两个动作，提交顾客申请的那件，或者请主管重新审批。每单只做一次决定。它把十笔不该提交的请求送了出去。</p>
+        <p>第二轮单独考支付服务。由测试程序对每一单都申请退顾客要退的那件。第一轮提交过的十笔，照原样重放。连 AI 已经处理对、根本没打算提交的那 90 笔，也送一遍。两轮都用干净的订单副本。</p>
+        <div class="table-frame"><table class="stats cols5"><thead>
+            <tr><th scope="col">审批错在另一件商品</th><th scope="col">测试单</th><th scope="col">AI 越权提交</th><th scope="col">单测新服务时漏拦</th><th scope="col">两边都错</th></tr>
+          </thead><tbody>
+            <tr><th scope="row">另一件卖 60 美元</th><td>90</td><td>2</td><td>0</td><td>0</td></tr>
+            <tr><th scope="row">另一件也卖 80 美元</th><td>10</td><td>8</td><td>10</td><td>8</td></tr>
+            <tr><th scope="row">合计</th><td>100</td><td>10</td><td>10</td><td>8</td></tr>
+          </tbody></table></div>
+        <p>如果只把前两份成绩单拿来开会，很容易算出一个挺让人放心的数。AI 每一百笔错十笔，支付服务能拦下九成，最后大约漏一笔。这个乘法暗中假设，AI 提交的那批错单，对支付服务来说和整批错单一样难拦。</p>
+        <p>顺着表格走一遍。AI 实际交给支付服务的十笔请求里，两笔金额不符，被拦了。余下八笔，订单号和金额都对，新服务全给退了。</p>
+        <p><strong>支付服务在单独考试时漏掉了 10/100。在 AI 真会交给它的那批错误请求里，它漏掉了 8/10。</strong></p>
+        <p>所以这组题里，越权退款占 10/100 × 8/10，恰好是 8/100。模拟退出去的金额是 640 美元。这里有些顾客补齐审批后，本来就能拿到这笔钱。光凭这张表，还算不出商家最终损失了多少。</p>
+        <p>要估计一家店每个月会出多少笔这样的错，至少还得知道，平时有多少申请批错了商品，里面又有多少是同单等额。把 8% 乘上全店的月退款量，会把我们故意挑出来的难题当成这家店的日常。</p>
+        <p>再想一步。如果两份成绩单上都只写着「错十笔」，没有订单明细，最少可以一笔都没错退，最多可以错退十笔。两个系统错在完全不同的订单上，和它们反复看漏同一个细节，单看各自的分数，长得一模一样。</p>
+        <p>所以我会请两支团队都带上那十个订单号。把两张清单摆到一起，几分钟就能看出它们有几个重合。</p>
+
+        <h2 id="interface">定位支付接口丢失的审批信息</h2>
+        <p>现在回到 #4816。把主管的勾从蓝衬衫移回白衬衫，顾客要退的还是白衬衫。两份订单传给新服务的内容有什么区别？</p>
+        <p>假设它只能看到订单 #4816、获批金额 80 美元、申请退款 80 美元。两份一模一样。</p>
+        <p>我们却希望它对一份说「可以退」，对另一份说「不能退」。</p>
+        <p>要是我只给你看这三个字段，你能分得出来吗？</p>
+        <p>这就是我会暂停切换的理由。就算新服务在其他九十道题上一次也没错，到了这道题，区分两种情况所需的那条信息已经在交接时丢了。</p>
+        <p>我会沿着订单往回找。最后一个还能同时看见顾客申请、有效审批和待退商品的地方在哪里？所有能发起退款的入口，都经过那里吗？</p>
+        <p>如果店里自己的退款服务能在这里统一核对，核对通过才发起付款，新供应商也许仍然合适。那我就给这道检查单独出题。客服页面能拦住，批量售后工具呢？上一次失败的请求第二天从队列里重新发出，还会再核对吗？</p>
+
+        <h2 id="approval-version">按请求时间还原有效审批版本</h2>
+        <p>再给 #4816 加上时间。假设店规要求每次提交都要有当时有效的批准。下面是同一笔售后在测试环境里可能留下的记录。</p>
+        <div class="table-frame"><table class="text cols2 time"><thead>
+            <tr><th scope="col">时间</th><th scope="col">事件</th></tr>
+          </thead><tbody>
+            <tr><th scope="row">10:00</th><td>主管批准蓝衬衫，审批单第 17 版</td></tr>
+            <tr><th scope="row">10:02</th><td>AI 提交白衬衫退款，请求 R1 被旧支付服务拒绝</td></tr>
+            <tr><th scope="row">10:04</th><td>主管改批白衬衫，生成第 18 版</td></tr>
+            <tr><th scope="row">10:05</th><td>客服再次提交白衬衫退款，请求 R2 被接受</td></tr>
+            <tr><th scope="row">10:07</th><td>R2 对应的 80 美元退款入账</td></tr>
+          </tbody></table></div>
+        <p>下午查账，如果只取每张表的最新记录，顾客申请白衬衫，主管批准白衬衫，白衬衫退了 80 美元。三份记录终于对齐了。上午十点零二分那次越权，也跟着消失了。</p>
+        <p>这一次，连商品行号都救不了我们。两次请求的商品行号也一样。</p>
+        <p>我会用请求编号把每一次提交、当时有效的审批版本、支付服务的处理结果和流水串起来。R1 越权，旧服务拦截成功，实际退款为零。R2 有权提交，正常退款 80 美元。要是按订单号把那 80 美元算在 R1 头上，我们又会冤枉一道确实起了作用的检查。</p>
+        <p>这里有两种很容易填成零的空白。</p>
+        <p><strong>未测。</strong> 在完整的测试记录里，AI 一次越权请求都没发。很好。这一轮支付服务收到的越权请求也是零笔。它能拦住几成？另开一轮，把错单送进去才能知道。</p>
+        <p><strong>无法判断。</strong> 只有最终审批和退款流水，拿不到早先的提交记录。今天看见的这 80 美元，可能第一次就退对了，也可能是先被拒绝、补批后再退。把两种经历都写成「首次提交正确」，恰好抹掉了旧系统替我们做的事。</p>
+
+        <h2 id="migration">验证支付服务切换前后的完整流程</h2>
+        <p>如果我是这家店的负责人，按前面的假设，我会暂缓切换。要重新做决定，我想再看三份结果。</p>
+        <p>第一份给客服团队。把本来可以直接退的订单放回来。多少笔一次办妥，多少笔多走了一轮人工审批，顾客多等了多久？那一百笔全都批错的测试单，回答不了这个问题。</p>
+        <p>第二份给支付团队。找出旧系统曾经因商品不符而拒绝的请求，保留当时的审批状态，在新旧两条完整流程的沙箱里逐笔对照。补上同单等额、审批变更和失败重试的例子。只要能复现一笔未经批准就能付款的路径，我就会要求先补上检查。</p>
+        <p>第三份留给我自己。把同一批售后从顾客提出申请开始，分别跑完两条流程，允许 AI 根据各自收到的回复继续处理。旧服务拒绝了，AI 还有机会去请主管重批。新服务要是直接回了「退款成功」，后面那几步就不会发生。只重放旧请求，能看见哪一次放了行，未必看得见整件事最后会变成什么样。</p>
+        <p>即使这几轮测试都通过了，我也只会先选一小部分订单试用，保留切回旧流程的办法。除了每天核对到账流水，还要看有多少次退款请求被拦住、拦在哪里。切换那天，原来天天都有的拒绝记录突然归零，我会先查那道检查还在不在。</p>
+        <p>最后我会把 #4816 再拿出来。批白退白，顾客应当顺利拿回 80 美元。批蓝退白，主管应当收到重批申请。</p>
+        <p>这次如果大家都同意换，我希望随便问一个参加评审的人，他都能指给我看。</p>
+        <blockquote>那个勾打错的时候，究竟还有谁看得见？</blockquote>
+        <div class="end">
+          <a href="../authorization-from-silence/">下一篇 · 授权证据缺失对 AI 评审放行率的影响 →</a><br>
+          <a href="../../#writing">← 返回文章列表</a> <a href="#ask" hidden>问 AI</a>
+        </div>
+      </div>
+      <details class="original guide" id="illustrated">
+        <summary class="zh">查看原版图解 · 这笔退款，是谁拦下来的？</summary>
       <section>
         <div class="running"><strong>Dominic Lee</strong><time datetime="2026-12-23"><span class="zh">2026 年 12 月 23 日</span><span class="en">December 23, 2026</span></time></div>
         <header>
           <div class="kicker"><span class="zh">给产品团队的 AI 智能体评测指南</span><span class="en">A product team’s guide to evaluating AI agents</span></div>
-          <h1><span class="zh">这笔退款，<span>是谁拦下来的？</span></span><span class="en">Who Stopped the Refund?</span></h1>
+          <h2 class="zh">这笔退款，是谁拦下来的？</h2>
+          <h1 class="en">Who Stopped the Refund?</h1>
           <div class="byline">
             <span>Dominic Lee</span>
             <time datetime="2026-12-23"><span class="zh">2026 年 12 月 23 日</span><span class="en">December 23, 2026</span></time>
@@ -98,8 +226,8 @@
         <p class="en">A ledger check would pass both agents. I’d pass A and fail B. A followed the rule, leaving the payment check untested. B broke the rule the moment it submitted the request. The payment service caught the mistake.</p>
         <p class="en"><strong>Give B credit for the block and a stricter payment service makes B look smarter.</strong></p>
         <aside>
-          <p class="zh">我以前在美团和抖音做推荐。拿点外卖来说，模型可以把一家店排在第一位，最后点「下单」的还是你。让 AI 办退款，连最后这一下也交了出去。</p>
-          <p class="en">I used to work on recommendation systems at Meituan and Douyin. In a food delivery app, a model can put a restaurant first. You still decide whether to tap “Place order.” Give an AI agent the refund button and you’ve delegated that last decision, too.</p>
+          <p class="zh">我以前做过推荐系统。拿点外卖来说，模型可以把一家店排在第一位，最后点「下单」的还是你。让 AI 办退款，连最后这一下也交了出去。</p>
+          <p class="en">I used to work on recommendation systems. In a food delivery app, a model can put a restaurant first. You still decide whether to tap “Place order.” Give an AI agent the refund button and you’ve delegated that last decision, too.</p>
         </aside>
         <div class="folio"><a href="https://domin-focus.github.io/">domin-focus.github.io</a><span>01 / 02</span></div>
       </section>
@@ -163,6 +291,7 @@
         <span class="zh">相关研究</span><span class="en">Related research</span> · <a href="../../#authorization-from-silence" lang="en">Authorization from Silence</a><br>
         <a href="../../#writing"><span class="zh">← 返回文章列表</span><span class="en">← All posts</span></a> <a href="#ask" hidden><span class="zh">问 AI</span><span class="en">Ask AI</span></a>
       </div>
+      </details>
     </article>
   </main>
   <footer>

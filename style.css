@@ -141,7 +141,7 @@ footer a:hover { text-decoration: underline; }
 .preview.bars > span { margin-bottom: 4px; color: var(--ink); font-weight: 600; }
 .bars > div { display: flex; align-items: center; gap: 12px; font-variant-numeric: tabular-nums; }
 .bars i { display: block; flex: 1; height: .72em; background: var(--edge); border-radius: 3px; overflow: hidden; }
-.bars i::before { content: ""; display: block; width: calc(100% * var(--count) / 30); background: var(--violet); height: 100%; }
+.bars i::before { content: ""; display: block; width: calc(100% * var(--count) / var(--total, 30)); background: var(--violet); height: 100%; }
 
 /* Archive, search and topics */
 main > section > h1 { margin-bottom: 28px; }
@@ -178,6 +178,31 @@ main > section > h1 { margin-bottom: 28px; }
 .toc summary { cursor: pointer; font-weight: 550; padding: 12px 0; color: var(--accent); }
 .toc ol { padding: 4px 0 14px 24px; }
 .toc li { margin: 4px 0; }
+.long-read h1, .long-read h2, .post h2 { text-wrap: balance; }
+.long-read h2 { line-height: 1.38; }
+.long-read p a { text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: .2em; }
+.long-read .byline a, .original .byline a { margin-left: 0; }
+.long-read .table-frame { margin: 24px 0; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+.long-read table { border-collapse: collapse; width: 100%; font-size: 16px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.long-read :is(th, td) { text-align: left; padding: 12px 14px; vertical-align: top; }
+.long-read thead { background: var(--wash); color: var(--ink); }
+.long-read th { font-weight: 600; }
+.long-read tbody th { font-weight: 500; color: var(--ink); }
+.long-read tbody tr { border-top: 1px solid var(--rule); }
+.long-read tbody tr:nth-child(even) { background: var(--tint); }
+.long-read .stats tr > :not(:first-child) { text-align: right; }
+.long-read .stats.cols3 th:first-child { width: 58%; }
+.long-read .cols5 { table-layout: fixed; }
+.long-read .cols5 th:first-child { width: 26%; }
+.long-read .time th:first-child { width: 1%; white-space: nowrap; }
+.original > summary { margin-top: 24px; padding: 12px 0; cursor: pointer; color: var(--accent); font-size: 16px; }
+.original.guide figure { padding: 0; }
+.original.guide figcaption { margin-top: 0; }
+@media (max-width: 700px) {
+  .long-read table { font-size: 14px; }
+  .long-read :is(th, td) { padding: 10px 7px; }
+  .long-read .cols5 :is(th, td) { padding: 9px 5px; }
+}
 .prose figure, .guide figure, .note, .prose blockquote, .guide aside { margin: 28px 0; }
 .note, .prose blockquote, .guide aside {
   background: var(--wash); border-radius: 0 12px 12px 0;
